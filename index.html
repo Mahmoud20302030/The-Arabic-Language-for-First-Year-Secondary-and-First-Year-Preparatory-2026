@@ -1,0 +1,932 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1280, initial-scale=1.0, maximum-scale=2.0">
+    <title>أكاديمية الضاد | الإصدار الرئاسي المتقدم</title>
+    <!-- استدعاء خطوط احترافية رسمية -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* =========================================
+           1. CSS Variables & Theming
+           ========================================= */
+        :root {
+            --navy: #0A1428; 
+            --navy-light: #112240;
+            --gold: #D4AF37;
+            --gold-light: #F9E596;
+            --white: #F8F9FA;
+            --glass-bg: rgba(17, 34, 64, 0.85);
+            --glass-border: rgba(212, 175, 55, 0.6);
+            --text-main: #E2E8F0;
+            --success: #2A9D8F;
+            --danger: #E63946;
+            --accent: #E29578;
+        }
+
+        body.light-mode {
+            --navy: #eef2f6;
+            --navy-light: #ffffff;
+            --glass-bg: rgba(255, 255, 255, 0.95);
+            --glass-border: rgba(0, 0, 0, 0.15);
+            --text-main: #0A192F;
+        }
+
+        /* Reset & Typography */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+        body { background-color: var(--navy); color: var(--text-main); font-size: 20px; overflow-x: hidden; transition: all 0.4s ease; display: flex; min-height: 100vh; position: relative; }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 12px; }
+        ::-webkit-scrollbar-track { background: var(--navy-light); }
+        ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 10px; border: 3px solid var(--navy-light); }
+        ::-webkit-scrollbar-thumb:hover { background: var(--gold-light); }
+
+        /* Subtle Animated Background */
+        body::before {
+            content: ''; position: fixed; top: 0; left: 0; width: 200vw; height: 200vh;
+            background: radial-gradient(circle at center, rgba(212, 175, 55, 0.05) 0%, transparent 10%),
+                        linear-gradient(45deg, rgba(10, 20, 40, 0.8) 0%, rgba(17, 34, 64, 0.8) 100%);
+            background-size: 60px 60px, cover; z-index: -1; animation: bgMove 90s linear infinite; pointer-events: none;
+        }
+        @keyframes bgMove { 0% { transform: translate(0, 0); } 100% { transform: translate(-60px, -60px); } }
+
+        /* =========================================
+           2. UI Utilities & 3D Stunning Effects
+           ========================================= */
+        .glass { background: var(--glass-bg); backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px); border: 2px solid var(--glass-border); border-radius: 20px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8); position: relative; overflow: hidden; }
+        .hidden { display: none !important; }
+        .text-gold { color: var(--gold); }
+        
+        /* Stunning 3D Animated Headings */
+        .title-3d {
+            font-size: 4.5rem; font-weight: 900; text-align: center; line-height: 1.4; margin-bottom: 25px;
+            background: linear-gradient(to right, var(--gold), #FFF, var(--gold));
+            background-size: 200% auto; color: transparent; -webkit-background-clip: text; background-clip: text;
+            text-shadow: 0px 3px 0px rgba(179, 145, 42, 0.4), 0px 6px 0px rgba(129, 101, 18, 0.4), 0px 20px 25px rgba(0,0,0,0.7);
+            animation: shine 4s linear infinite, float 4s ease-in-out infinite;
+        }
+
+        /* الاسم الثلاثي الأبعاد المهيب */
+        .teacher-name-massive {
+            font-family: 'Cairo', sans-serif;
+            font-size: 5.5rem;
+            font-weight: 900;
+            text-align: center;
+            color: var(--gold-light);
+            text-transform: uppercase;
+            text-shadow:
+                0 1px 0 #b3912a, 0 2px 0 #a28226, 0 3px 0 #927422,
+                0 4px 0 #81651d, 0 5px 0 #715719, 0 6px 0 #604a14,
+                0 7px 0 #503d10, 0 8px 0 #3f300c, 0 9px 0 #2e2309,
+                0 0 15px rgba(212,175,55,0.8),
+                0 15px 25px rgba(0,0,0,0.8),
+                0 25px 35px rgba(0,0,0,0.9);
+            margin: 20px 0 40px 0;
+            letter-spacing: 3px;
+            animation: pulse3D 3s infinite alternate;
+            display: block;
+        }
+        @keyframes pulse3D {
+            0% { transform: scale(1); text-shadow: 0 1px 0 #b3912a, 0 2px 0 #a28226, 0 3px 0 #927422, 0 4px 0 #81651d, 0 5px 0 #715719, 0 6px 0 #604a14, 0 7px 0 #503d10, 0 8px 0 #3f300c, 0 0 15px rgba(212,175,55,0.8), 0 15px 25px rgba(0,0,0,0.8); }
+            100% { transform: scale(1.03); text-shadow: 0 1px 0 #b3912a, 0 2px 0 #a28226, 0 3px 0 #927422, 0 4px 0 #81651d, 0 5px 0 #715719, 0 6px 0 #604a14, 0 7px 0 #503d10, 0 8px 0 #3f300c, 0 9px 0 #2e2309, 0 10px 0 #1d1604, 0 0 30px rgba(212,175,55,1), 0 20px 35px rgba(0,0,0,0.9); }
+        }
+
+        .section-title { font-size: 2.8rem; color: var(--gold); border-bottom: 4px solid var(--gold); padding-bottom: 15px; margin: 40px 0 20px; text-shadow: 0 4px 10px rgba(0,0,0,0.5); position: relative; }
+        .section-title::after { content: ''; position: absolute; bottom: -4px; right: 0; width: 100px; height: 4px; background: #fff; animation: slideGlow 3s infinite; }
+        
+        @keyframes shine { to { background-position: 200% center; } }
+        @keyframes float { 0%, 100% {transform: translateY(0px);} 50% {transform: translateY(-10px);} }
+        @keyframes slideGlow { 0% { right: 0; opacity: 1; width: 50px;} 50% { width: 150px; } 100% { right: 100%; opacity: 0; width: 50px;} }
+
+        /* =========================================
+           3. Layout (Sidebar + Main)
+           ========================================= */
+        aside { width: 380px; background: rgba(17, 34, 64, 0.95); padding: 30px 0; border-left: 3px solid var(--glass-border); display: flex; flex-direction: column; flex-shrink: 0; z-index: 10; box-shadow: -10px 0 40px rgba(0,0,0,0.8); backdrop-filter: blur(10px);}
+        .logo-area { text-align: center; padding-bottom: 25px; border-bottom: 2px solid var(--glass-border); margin-bottom: 20px; }
+        .logo-area h2 { font-size: 3rem; margin-bottom: 10px; color: var(--gold); text-shadow: 0 0 20px rgba(212,175,55,0.6); font-weight: 900;}
+        .nav-section { padding: 15px 25px; font-size: 1.2rem; color: var(--gold-light); margin-top: 15px; border-bottom: 1px dashed rgba(212, 175, 55, 0.3); text-transform: uppercase; font-weight: bold; background: rgba(0,0,0,0.2);}
+        .nav-item { padding: 20px 30px; cursor: pointer; border-right: 6px solid transparent; transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); font-size: 1.4rem; position: relative; overflow: hidden; font-weight: 700; }
+        .nav-item::before { content: ''; position: absolute; top: 0; right: 0; width: 0%; height: 100%; background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.2)); transition: 0.4s; z-index: -1; }
+        .nav-item:hover::before, .nav-item.active::before { width: 100%; }
+        .nav-item:hover, .nav-item.active { border-right-color: var(--gold); color: var(--gold-light); padding-right: 45px; }
+
+        main { flex: 1; display: flex; flex-direction: column; height: 100vh; overflow-y: auto; scroll-behavior: smooth; }
+        
+        /* Top Header & Floating Trackers */
+        header { display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; background: rgba(10, 20, 40, 0.95); border-bottom: 2px solid var(--glass-border); position: sticky; top: 0; z-index: 50; backdrop-filter: blur(15px); box-shadow: 0 5px 25px rgba(0,0,0,0.6);}
+        .stats-bar { display: flex; gap: 20px; align-items: center; }
+        .stat-badge { background: rgba(0,0,0,0.6); padding: 12px 25px; border-radius: 30px; border: 2px solid var(--gold); display: flex; align-items: center; gap: 10px; font-size: 1.3rem; font-weight: bold; box-shadow: 0 0 15px rgba(212,175,55,0.2); }
+        
+        /* شريط الاختبار العائم */
+        .quiz-floating-bar { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: rgba(10, 20, 40, 0.95); border: 2px solid var(--gold); padding: 15px 40px; border-radius: 50px; z-index: 100; display: flex; align-items: center; gap: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.8); backdrop-filter: blur(10px); transition: 0.4s; }
+        .quiz-floating-bar.hidden { bottom: -100px; opacity: 0; }
+        .q-progress-text { font-size: 1.5rem; color: var(--gold-light); font-weight: bold; }
+        .streak-badge { background: linear-gradient(45deg, #ff4d4d, #990000); color: white; padding: 5px 15px; border-radius: 20px; font-size: 1.2rem; font-weight: bold; box-shadow: 0 0 15px rgba(230,57,70,0.8); animation: pulse3D 1s infinite alternate;}
+
+        .timer-badge { background: rgba(230, 57, 70, 0.15); border-color: var(--danger); color: var(--danger); font-size: 1.6rem; text-shadow: 0 0 10px var(--danger); font-weight: 900;}
+        .timer-badge.pulse { animation: timerPulse 0.8s infinite alternate; }
+        @keyframes timerPulse { from { box-shadow: 0 0 10px var(--danger); transform: scale(1); background: rgba(230, 57, 70, 0.15); } to { box-shadow: 0 0 40px var(--danger); transform: scale(1.08); background: rgba(230, 57, 70, 0.4); } }
+
+        .progress-container { width: 250px; height: 20px; background: rgba(255,255,255,0.05); border-radius: 10px; overflow: hidden; border: 1px solid var(--glass-border); box-shadow: inset 0 2px 5px rgba(0,0,0,0.7);}
+        .progress-fill { height: 100%; background: linear-gradient(90deg, #816512, var(--gold), #FFF); width: 0%; transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 0 15px var(--gold); }
+
+        /* =========================================
+           4. Content Modules & Tricks Box
+           ========================================= */
+        .content-area { padding: 60px; flex: 1; position: relative; z-index: 1;}
+        .supervision { text-align: center; font-size: 1.8rem; color: var(--text-main); margin-bottom: 20px; letter-spacing: 2px; font-weight: bold; text-transform: uppercase;}
+        
+        .academic-content { font-family: 'Amiri', serif; line-height: 2.2; font-size: 1.8rem; }
+        .academic-content strong { font-family: 'Cairo', sans-serif; }
+        
+        .rule-box { background: rgba(42, 157, 143, 0.15); border-right: 8px solid var(--success); padding: 30px; border-radius: 15px; margin: 30px 0; box-shadow: 0 10px 20px rgba(0,0,0,0.3); }
+        
+        .trick-box { background: linear-gradient(135deg, rgba(230, 57, 70, 0.1), rgba(0,0,0,0.5)); border-right: 8px solid var(--danger); border-left: 2px solid var(--danger); padding: 40px 30px 30px; border-radius: 15px; margin: 50px 0; position: relative; box-shadow: 0 15px 35px rgba(230, 57, 70, 0.2); }
+        .trick-box::before { content: '💡 الخلاصة والتركات الرسمية'; position: absolute; top: -22px; right: 30px; background: linear-gradient(90deg, var(--danger), #ff4d4d); color: #fff; padding: 10px 30px; border-radius: 30px; font-size: 1.5rem; font-weight: 900; box-shadow: 0 5px 20px rgba(230,57,70,0.6); font-family: 'Cairo', sans-serif;}
+
+        .btn { background: linear-gradient(135deg, var(--gold), #a28226); color: #000; border: none; padding: 15px 30px; border-radius: 15px; cursor: pointer; transition: 0.3s; font-size: 1.6rem; display: inline-block; text-align: center; font-weight: 900; text-transform: uppercase; box-shadow: 0 10px 20px rgba(0,0,0,0.5); border: 2px solid #FFF; }
+        .btn:hover { transform: translateY(-5px) scale(1.02); box-shadow: 0 20px 40px rgba(212,175,55,0.7); background: linear-gradient(135deg, #FFF, var(--gold)); }
+
+        /* Quiz UI */
+        .question-card { margin-bottom: 40px; padding: 40px; transition: 0.4s; border-right: 12px solid var(--gold); background: rgba(0,0,0,0.3); }
+        .question-card:hover { transform: translateX(-10px); background: rgba(212, 175, 55, 0.08); box-shadow: 0 15px 40px rgba(0,0,0,0.8); }
+        .question-card h3 { font-family: 'Amiri', serif; line-height: 1.8; font-size: 2.2rem; margin-bottom: 35px; font-weight: bold;}
+        .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .option-btn { font-family: 'Amiri', serif; background: rgba(255,255,255,0.03); border: 2px solid var(--glass-border); color: var(--text-main); padding: 20px; border-radius: 12px; cursor: pointer; text-align: right; font-size: 1.6rem; transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275); position: relative; overflow: hidden; font-weight: bold;}
+        .option-btn:hover:not(:disabled) { background: rgba(212, 175, 55, 0.25); border-color: var(--gold); transform: scale(1.02); padding-right: 35px; }
+        .option-btn.selected { background: var(--gold); color: #000; font-weight: 900; box-shadow: 0 0 25px rgba(212,175,55,0.6); border-color: #FFF;}
+        .option-btn.correct { background: var(--success) !important; color: white !important; border-color: #FFF; font-weight: 900; animation: popIn 0.5s; box-shadow: 0 0 20px var(--success);}
+        .option-btn.wrong { background: var(--danger) !important; color: white !important; border-color: #000; text-decoration: line-through; opacity: 0.8;}
+        .explanation { margin-top: 30px; padding: 25px; background: rgba(0,0,0,0.6); border-radius: 12px; font-size: 1.5rem; border-right: 6px solid var(--gold); display: none; line-height: 2; box-shadow: inset 0 0 20px rgba(0,0,0,0.8); font-family: 'Amiri', serif;}
+
+        @keyframes popIn { 0% { transform: scale(0.9); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+
+        /* =========================================
+           5. Gamification & Confetti Modal
+           ========================================= */
+        .loot-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(10, 20, 40, 0.98); z-index: 9999; display: flex; justify-content: center; align-items: center; flex-direction: column; backdrop-filter: blur(30px); }
+        .gift-box { font-size: 250px; cursor: pointer; animation: shake 1.5s infinite; transition: 0.3s; filter: drop-shadow(0 0 40px rgba(212,175,55,0.6)); }
+        .gift-box:hover { transform: scale(1.15); filter: drop-shadow(0 0 70px rgba(212,175,55,1)); }
+        @keyframes shake { 0%, 100% {transform: rotate(0deg);} 10%, 30%, 50%, 70%, 90% {transform: rotate(10deg);} 20%, 40%, 60%, 80% {transform: rotate(-10deg);} }
+        .loot-msg { font-family: 'Cairo', sans-serif; color: #FFF; font-size: 4rem; text-shadow: 0 0 30px rgba(212,175,55,1); margin-top: 40px; text-align: center; opacity: 0; transition: opacity 0.8s; line-height: 1.5; font-weight: 900;}
+        
+        #confetti-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9998; }
+
+        /* =========================================
+           6. The Rotating Footer
+           ========================================= */
+        .footer-wrapper { padding: 80px 20px; background: rgba(10, 20, 40, 0.95); border-top: 4px solid var(--glass-border); display: flex; justify-content: center; align-items: center; margin-top: auto; position: relative; overflow: hidden; height: 650px; flex-shrink: 0; box-shadow: inset 0 30px 60px rgba(0,0,0,0.8); }
+        .circle-container { position: relative; width: 600px; height: 600px; }
+        .rotating-svg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; animation: rotateText 25s linear infinite; z-index: 2; }
+        @keyframes rotateText { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        
+        .text-path-style { 
+            font-family: 'Cairo', sans-serif; font-size: 26px; fill: var(--white); letter-spacing: 10px; font-weight: bold;
+            direction: ltr !important; unicode-bidi: isolate !important; text-transform: uppercase;
+        }
+        .name-highlight { font-size: 36px; font-weight: 900; fill: var(--gold); }
+        .center-prayer { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 400px; text-align: center; font-size: 3rem; font-weight: 900; color: var(--gold); text-shadow: 0 0 40px rgba(212, 175, 55, 1); line-height: 1.6; z-index: 10; font-family: 'Cairo', sans-serif;}
+
+    </style>
+</head>
+<body>
+    <canvas id="confetti-canvas"></canvas>
+
+    <aside>
+        <div class="logo-area">
+            <h2>أكاديمية الضاد 🎓</h2>
+            <p style="font-size: 1.3rem; opacity: 0.9; color: var(--gold-light);">بوابة القيادة والتفوق</p>
+        </div>
+        
+        <div class="nav-item active" onclick="app.navigate('home')">🏠 الرئيسية والمنهج</div>
+        
+        <div class="nav-section" style="color: var(--danger); text-shadow: 0 0 10px rgba(230,57,70,0.5);">🔥 التحدي الأكبر (ثانوية عامة)</div>
+        <div class="nav-item" onclick="app.loadLesson('sec3_nahw_tricks')">🏆 النحو الشامل: 40 تركة ضخمة</div>
+
+        <div class="nav-section">المرحلة الثانوية</div>
+        <div class="nav-item" onclick="app.loadLesson('sec1_nahw1')">📝 النحو: الأفعال الناسخة (40 س)</div>
+        <div class="nav-item" onclick="app.loadLesson('sec1_balagha1')">🎭 البلاغة: علم البيان (40 س)</div>
+        <div class="nav-item" onclick="app.loadLesson('sec1_adab1')">📜 الأدب: العصر الجاهلي (40 س)</div>
+        
+        <div class="nav-section">المرحلة الإعدادية</div>
+        <div class="nav-item" onclick="app.loadLesson('prep1_nahw1')">🧩 النحو: أقسام الكلام (40 س)</div>
+        <div class="nav-item" onclick="app.loadLesson('prep1_emla1')">✍️ الإملاء: قواعد الهمزات (40 س)</div>
+        <div class="nav-item" onclick="app.loadLesson('prep1_ta3beer1')">💡 التعبير: الترقيم والصياغة (40 س)</div>
+
+        <div style="flex-grow: 1; min-height: 50px;"></div>
+        <div class="nav-item" onclick="app.toggleTheme()">🌓 تبديل المظهر العام</div>
+        <div class="nav-item" onclick="app.resetProgress()" style="color: var(--danger);">🔄 تهيئة وتصفير الحساب</div>
+    </aside>
+
+    <main>
+        <header>
+            <div class="stats-bar">
+                <div class="stat-badge">⭐ النجوم: <span id="ui-stars" class="text-gold">0</span></div>
+                <div class="stat-badge">⚡ <span id="ui-xp">0</span> XP</div>
+                <div class="stat-badge">👑 المستوى: <span id="ui-level" class="text-gold">مبتدئ</span></div>
+                <div id="timer-ui" class="stat-badge timer-badge hidden">⏱️ <span id="timer-text">30:00</span></div>
+            </div>
+            <div class="stats-bar" style="flex-direction: column; align-items: flex-start; gap: 8px;">
+                <span style="font-size: 1.3rem; font-weight: bold; font-family: 'Cairo', sans-serif;">معدل السيطرة على المنهج:</span>
+                <div class="progress-container">
+                    <div class="progress-fill" id="ui-progress"></div>
+                </div>
+            </div>
+        </header>
+
+        <div class="content-area" id="main-content">
+            <!-- Content -->
+        </div>
+
+        <!-- شريط التتبع العائم أثناء الامتحان -->
+        <div id="floating-bar" class="quiz-floating-bar hidden">
+            <div class="q-progress-text">تمت الإجابة: <span id="answered-count" class="text-gold">0</span> / <span id="total-count">40</span></div>
+            <div id="streak-display" class="streak-badge hidden">🔥 سلسلة إجابات: <span id="streak-count">0</span></div>
+            <button class="btn" style="padding: 10px 20px; font-size: 1.3rem; margin:0;" onclick="document.getElementById('submit-btn').scrollIntoView({behavior: 'smooth'})">تسليم الآن</button>
+        </div>
+
+        <div class="footer-wrapper">
+            <div class="circle-container">
+                <svg viewBox="0 0 600 600" class="rotating-svg">
+                    <defs>
+                        <path id="textCirclePath" d="M 300, 520 A 220,220 0 1,1 300,80 A 220,220 0 1,1 300,520" />
+                    </defs>
+                    <circle cx="300" cy="300" r="250" fill="none" stroke="rgba(212, 175, 55, 0.3)" stroke-width="4" />
+                    <circle cx="300" cy="300" r="190" fill="none" stroke="rgba(212, 175, 55, 0.3)" stroke-width="4" />
+                    <text>
+                        <textPath href="#textCirclePath" startOffset="50%" text-anchor="middle" class="text-path-style">
+                            All rights reserved ®©
+PROGRAMMING by Mahmoud Mohamed
+                        </textPath>
+                    </text>
+                </svg>
+                <div class="center-prayer">ولا تنسونا من خالص دعائكم بظهر الغيب</div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal مع إضافة زر طباعة الشهادة -->
+    <div id="loot-modal" class="loot-modal hidden">
+        <h2 class="title-3d" style="font-size: 6rem; margin-bottom: 50px; background: linear-gradient(to right, #ffdf00, #fff);">إنجاز بطولي!</h2>
+        <div class="gift-box" id="gift-box" onclick="app.openLoot()">🎁</div>
+        <div id="loot-msg" class="loot-msg"></div>
+        <div style="display: flex; gap: 20px; justify-content: center; margin-top: 60px;">
+            <button id="cert-btn" class="btn hidden" style="background: linear-gradient(135deg, var(--success), #185e56); font-size: 2rem; border-color: #FFF;" onclick="app.printCertificate()">🖨️ استخراج شهادة التميز</button>
+            <button id="loot-close" class="btn hidden" style="font-size: 2rem;" onclick="app.closeLoot()">مواصلة رحلة القيادة 🚀</button>
+        </div>
+    </div>
+
+    <!-- JS Engine -->
+    <script>
+        document.addEventListener('mousemove', (e) => {
+            if(Math.random() > 0.4) return; 
+            const trail = document.createElement('div');
+            trail.style.position = 'fixed'; trail.style.left = e.clientX + 'px'; trail.style.top = e.clientY + 'px';
+            trail.style.width = '6px'; trail.style.height = '6px'; trail.style.background = 'var(--gold)';
+            trail.style.borderRadius = '50%'; trail.style.pointerEvents = 'none'; trail.style.zIndex = '9999';
+            trail.style.transition = 'all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275)'; trail.style.boxShadow = '0 0 10px var(--gold)';
+            document.body.appendChild(trail);
+            setTimeout(() => { trail.style.transform = 'translateY(-30px) scale(0)'; trail.style.opacity = '0'; }, 10);
+            setTimeout(() => { trail.remove(); }, 600);
+        });
+
+        const confetti = {
+            ctx: document.getElementById('confetti-canvas').getContext('2d'), particles: [], active: false,
+            colors: ['#D4AF37', '#2A9D8F', '#E63946', '#F1E5AC', '#FFF'],
+            init: function() { this.ctx.canvas.width = window.innerWidth; this.ctx.canvas.height = window.innerHeight; },
+            fire: function() {
+                this.active = true; this.particles = [];
+                for(let i=0; i<250; i++) {
+                    this.particles.push({
+                        x: window.innerWidth/2, y: window.innerHeight/2 + 200, r: Math.random()*10+5, dx: Math.random()*25-12.5, dy: Math.random()*-25-15,
+                        color: this.colors[Math.floor(Math.random()*this.colors.length)], tilt: Math.floor(Math.random() * 10) - 10, tiltAngle: 0, tiltAngleInc: (Math.random() * 0.07) + 0.05
+                    });
+                }
+                this.draw();
+            },
+            draw: function() {
+                if(!this.active) return; requestAnimationFrame(this.draw.bind(this));
+                this.ctx.clearRect(0,0,window.innerWidth, window.innerHeight);
+                for(let i=0; i<this.particles.length; i++) {
+                    let p = this.particles[i]; p.tiltAngle += p.tiltAngleInc; p.y += (Math.cos(p.tiltAngle) + 1 + p.r / 2) / 2; p.x += Math.sin(p.tiltAngle) * 2;
+                    p.dy += 0.5; p.x += p.dx; p.y += p.dy;
+                    this.ctx.beginPath(); this.ctx.lineWidth = p.r; this.ctx.strokeStyle = p.color;
+                    this.ctx.moveTo(p.x + p.tilt + p.r, p.y); this.ctx.lineTo(p.x + p.tilt, p.y + p.tilt + p.r); this.ctx.stroke();
+                }
+            },
+            stop: function() { this.active = false; this.ctx.clearRect(0,0,window.innerWidth, window.innerHeight); }
+        };
+        window.addEventListener('resize', () => confetti.init()); confetti.init();
+
+        const audioEngine = {
+            ctx: null, init: () => { if(!audioEngine.ctx) audioEngine.ctx = new (window.AudioContext || window.webkitAudioContext)(); },
+            playTone: (freq, type, duration, vol=0.05) => {
+                try {
+                    audioEngine.init(); if(audioEngine.ctx.state === 'suspended') audioEngine.ctx.resume();
+                    const osc = audioEngine.ctx.createOscillator(); const gain = audioEngine.ctx.createGain();
+                    osc.type = type; osc.frequency.setValueAtTime(freq, audioEngine.ctx.currentTime);
+                    gain.gain.setValueAtTime(vol, audioEngine.ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioEngine.ctx.currentTime + duration);
+                    osc.connect(gain); gain.connect(audioEngine.ctx.destination); osc.start(); osc.stop(audioEngine.ctx.currentTime + duration);
+                } catch(e) {}
+            },
+            hover: () => audioEngine.playTone(800, 'sine', 0.05, 0.02),
+            correct: () => { audioEngine.playTone(600, 'sine', 0.1); setTimeout(() => audioEngine.playTone(900, 'sine', 0.2), 100); },
+            wrong: () => audioEngine.playTone(250, 'sawtooth', 0.3),
+            win: () => { [400, 500, 600, 800, 1000, 1200].forEach((f, i) => setTimeout(() => audioEngine.playTone(f, 'square', 0.15), i * 120)); }
+        };
+
+        // 3. MASSIVE DATABASE EXPANSION (ALL 7 SECTIONS HAVE FULL 40 QUESTIONS COMPRESSED)
+        const db = {
+            sec3_nahw_tricks: {
+                title: "خلاصة التركات الشاملة (40 سؤالاً)", grade: "الصف الثالث الثانوي",
+                content: `<div class="academic-content"><h2 class="section-title">فنيات الامتحانات (المستوى المتقدم)</h2><div class="rule-box">هذا القسم مصمم خصيصاً لكشف الخبايا النحوية التي تعتمد عليها لجان الامتحانات. يتضمن 40 سؤالاً تغطي كافة أجزاء المنهج.</div></div>`,
+                quiz: [
+                    {q:"أحب الطلاب وخصوصاً المجتهدين. إعراب المجتهدين:",options:["مضاف إليه","مبتدأ","مفعول به","نعت"],ans:2,exp:"بعد خصوصاً يُعرب مفعولاً به لفعل محذوف تقديره أخص."},
+                    {q:"أحب الطلاب وبخاصة المجتهدون. المجتهدون:",options:["مبتدأ مؤخر","خبر","فاعل","مضاف إليه"],ans:0,exp:"بخاصة شبه جملة خبر مقدم، وما بعدها مبتدأ مؤخر."},
+                    {q:"لولا العلم لضاع المجتمع. إعراب العلم:",options:["فاعل","مبتدأ خبره محذوف وجوباً","اسم لولا","خبر"],ans:1,exp:"الاسم المرفوع بعد لولا يعرب مبتدأ خبره محذوف وجوباً تقديره (موجود)."},
+                    {q:"أخذ المعلم يشرح. أخذ المعلم القلم. إعراب المعلم:",options:["فاعل - فاعل","اسم أخذ - اسم أخذ","اسم أخذ - فاعل","فاعل - اسم أخذ"],ans:2,exp:"الأولى خبرها مضارع (ناقصة)، الثانية تامة (فاعل)."},
+                    {q:"نعم رجلا الصادق. إعراب رجلا:",options:["فاعل","مفعول به","تمييز منصوب","حال"],ans:2,exp:"النكرة المنصوبة بعد نعم وبئس تمييز، والفاعل ضمير مستتر."},
+                    {q:"يا بني، لا تشرك. نوع المنادى:",options:["مفرد","نكرة مقصودة","مضاف لياء المتكلم","شبيه بالمضاف"],ans:2,exp:"مضاف لياء المتكلم منصوب بالفتحة المقدرة."},
+                    {q:"ما أجمل السماء! السماء:",options:["فاعل","مفعول به","مبتدأ","مضاف إليه"],ans:1,exp:"المتعجب منه في صيغة (ما أفعله) مفعول به."},
+                    {q:"أجمل بالسماء! السماء:",options:["مفعول به","فاعل مجرور لفظاً مرفوع محلاً","مضاف إليه","خبر"],ans:1,exp:"في صيغة (أفعل به) فاعل مجرور لفظاً بالباء الزائدة."},
+                    {q:"لا طالب علم كسول. نوع اسم لا:",options:["مفرد","مضاف","شبيه بالمضاف","نكرة"],ans:1,exp:"بعده مضاف إليه (علم) فهو مضاف معرب منصوب."},
+                    {q:"كم كتاباً قرأت؟ إعراب كتاباً:",options:["تمييز مجرور","تمييز منصوب","مضاف إليه","مفعول به"],ans:1,exp:"تمييز كم الاستفهامية مفرد منصوب."},
+                    {q:"قرأت 12 قصة. تُكتب:",options:["اثني عشر","اثنتا عشرة","اثنتي عشرة","اثنتان عشرة"],ans:2,exp:"قصة مؤنث، والعدد 12 يوافق المعدود بجزأيه، وهي مفعول به منصوب (اثنتي)."},
+                    {q:"ما حضر إلا محمد. إعراب محمد:",options:["مستثنى منصوب","بدل مرفوع","فاعل مرفوع","مفعول به"],ans:2,exp:"الكلام ناقص منفي، يعرب حسب موقعه (حضر محمد = فاعل)."},
+                    {q:"إنما المؤمنون إخوة. إعراب المؤمنون:",options:["اسم إن","مبتدأ مرفوع","فاعل","توكيد"],ans:1,exp:"(ما) الكافة تبطل عمل إن، فيعرب ما بعدها مبتدأ."},
+                    {q:"الرجال يدعون، والنساء يدعون. وزن الفعلان:",options:["يفعلون - يفعلن","يفعون - يفعلن","يفعلون - يفعلون","يفعون - يفعون"],ans:1,exp:"الرجال يفعون (لام الفعل محذوفة). النساء يفعلن (النون نون النسوة)."},
+                    {q:"المعلم مانح الطالب جائزة. الطالب:",options:["مفعول به أول","فاعل","مضاف إليه","مفعول ثان"],ans:0,exp:"اسم الفاعل (مانح) عامل، ينصب مفعولين."},
+                    {q:"هذا كتاب مقروء صفحاته. إعراب صفحاته:",options:["فاعل","نائب فاعل","مفعول به","مضاف إليه"],ans:1,exp:"مقروء اسم مفعول عامل، يرفع نائب فاعل."},
+                    {q:"الطالب الأفضل محبوب. عند التثنية المؤنثة:",options:["الطالبتان الأفضلان","الطالبتان الفضليان","الطالبتان الأفضلتان","الطالبتان الفضلان"],ans:1,exp:"مؤنث أفضل: فضلى، تثنيتها فضليان."},
+                    {q:"متى تسعَ في الخير تنل رضا الله. تنل:",options:["مرفوع","منصوب","مجزوم بالسكون","مجزوم بحذف العلة"],ans:2,exp:"مجزوم بالسكون، وحذفت الألف منعاً لالتقاء الساكنين."},
+                    {q:"اِقرأ فتنجح. إعراب تنجح:",options:["مجزوم","مرفوع","منصوب بفاء السببية","مبني"],ans:2,exp:"فاء السببية تسبق بطلب (أمر) وتنصب المضارع."},
+                    {q:"والله لأذاكرن. حكم توكيد الفعل:",options:["جائز","واجب","ممتنع","قليل"],ans:1,exp:"مسبوق بقسم، متصل باللام، مثبت، دال على الاستقبال."},
+                    {q:"الطالبان كلاهما ناجح. كلاهما:",options:["توكيد","مبتدأ ثان","فاعل","خبر"],ans:1,exp:"لا يمكن حذفها فهي مبتدأ ثان."},
+                    {q:"جاء الطالب وهو يبتسم. الجملة في محل:",options:["نصب حال","نعت","خبر","لا محل لها"],ans:0,exp:"الجملة بعد المعارف أحوال."},
+                    {q:"أعجبني انتماء المصريين. عند جعل الفاعل بدلاً:",options:["المصريين انتمائهم","المصريون انتماؤهم","المصريون انتماءهم","المصريين انتماؤهم"],ans:1,exp:"أعجبني المصريون (فاعل) انتماؤهم (بدل مرفوع فالهمزة على واو)."},
+                    {q:"كم من فئة قليلة غلبت فئة كثيرة. نوع كم:",options:["استفهامية","خبرية","موصولة","نافية"],ans:1,exp:"تمييزها مجرور بمن، فهي خبرية تفيد الكثرة."},
+                    {q:"لا تحسبن العلم ينفع وحده. الفعل تحسبن:",options:["مرفوع","مجزوم","مبني على الفتح في محل جزم","منصوب"],ans:2,exp:"مبني لاتصاله بنون التوكيد، ومسبوق بلا الناهية فهو في محل جزم."},
+                    {q:"المصدر الصناعي من (القوم):",options:["القومية","القيام","المقاومة","القوم"],ans:0,exp:"اسم ينتهي بياء مشددة وتاء مربوطة لا يعرب نعتاً."},
+                    {q:"اسم المرة من (انطلق):",options:["انطلاقة","انطلاق","منطلق","طفرة"],ans:0,exp:"من غير الثلاثي بزيادة تاء مربوطة على المصدر الصريح."},
+                    {q:"المستشفى به مرضى. الممنوع من الصرف:",options:["المستشفى","مرضى","الاثنين","لا يوجد"],ans:2,exp:"المستشفى ومرضى ينتهيان بألف التأنيث المقصورة."},
+                    {q:"مررت بمساجد كثيرة. علامة جر مساجد:",options:["الكسرة","الفتحة","الياء","السكون"],ans:1,exp:"ممنوع من الصرف نكرة غير مضاف، يجر بالفتحة."},
+                    {q:"نحن -العرب- نكرم الضيف. العرب:",options:["مبتدأ","خبر","مفعول به لفعل محذوف","حال"],ans:2,exp:"أسلوب اختصاص، يعرب مفعولاً به لفعل تقديره أخص."},
+                    {q:"لا حبذا الإهمال. الإهمال تعرب:",options:["مبتدأ مؤخر جوازاً","مبتدأ مؤخر وجوباً","فاعل","خبر"],ans:1,exp:"المخصوص بالذم مع حبذا ولا حبذا واجب التأخير."},
+                    {q:"حضر الطلاب خلا طالباً. طالباً:",options:["مضاف إليه","اسم مجرور","مفعول به","حال"],ans:2,exp:"ما دام منصوباً فخلا فعل ماض وهو مفعول به."},
+                    {q:"حضر الطلاب ما عدا طالبا. ما عدا:",options:["حرف جر","فعل ماض","مبتدأ","ظرف"],ans:1,exp:"(ما) مصدرية لا تدخل إلا على الأفعال."},
+                    {q:"الضمير في (إياك نعبد) في محل:",options:["نصب مفعول به","رفع فاعل","جر مضاف إليه","رفع مبتدأ"],ans:0,exp:"ضمير منفصل مبني في محل نصب مفعول به مقدم."},
+                    {q:"(عسى الكرب الذي أمسينا فيه أن يكون وراءه فرج). اسم عسى:",options:["الكرب","فرج","مستتر","الذي"],ans:0,exp:"الكرب هو اسم عسى المرفوع."},
+                    {q:"إن تذاكر فسوف تنجح. سبب اقتران الجواب بالفاء:",options:["جملة اسمية","طلبية","جامد","مسبوقة بالتسويف"],ans:3,exp:"اقترنت لتواجد (سوف)."},
+                    {q:"توفّي الرجل. الجندي استُشهِد. إعراب الكلمتين:",options:["فاعل - فاعل","نائب فاعل - نائب فاعل","مفعول - فاعل","نائب فاعل - فاعل"],ans:1,exp:"الأفعال (تُوفي، استُشهد) مبنية للمجهول ما بعدها نائب فاعل."},
+                    {q:"حمّت الحمى، وجُنّ الرجل. إعراب ما بعدهما:",options:["نائب فاعل - فاعل","فاعل - فاعل","نائب - نائب","مفعول - مفعول"],ans:1,exp:"أفعال مبنية للمعلوم لفظاً لا معنى، ما بعدها فاعل مرفوع."},
+                    {q:"مصر ألطف هواءً. هواءً:",options:["مفعول به","حال","تمييز منصوب","مضاف إليه"],ans:2,exp:"النكرة المنصوبة بعد اسم التفضيل تمييز محول."},
+                    {q:"نزلنا منزلاً مباركاً. منزلاً:",options:["مفعول مطلق","ظرف مكان","اسم مكان","حال"],ans:0,exp:"مصدر ميمي وقع موقع المصدر الصريح (نزولاً) فهو مفعول مطلق."}
+                ]
+            },
+            sec1_nahw1: {
+                title: "الأفعال الناسخة الشاملة (40 سؤالاً)", grade: "الصف الأول الثانوي",
+                content: `<div class="academic-content"><h2 class="section-title">كان وكاد وأخواتهما</h2><div class="rule-box">بنك أسئلة مكثف يشمل الأفعال التامة والناقصة وأفعال المقاربة والرجاء والشروع.</div></div>`,
+                quiz: [
+                    {q:"بات الحارس ساهراً. ساهراً:",options:["حال","خبر بات","مفعول به","تمييز"],ans:1,exp:"خبر الفعل الناقص منصوب."},
+                    {q:"سأجتهد ما دامت الحياة. الحياة:",options:["اسم ما دام","فاعل","مبتدأ","خبر"],ans:1,exp:"ما دام تامة بمعنى بقيت."},
+                    {q:"صار الطين خزفاً. صار تفيد:",options:["الاستمرار","التحول","النفي","المقاربة"],ans:1,exp:"تفيد التحول."},
+                    {q:"ما زال الماء في الإناء. زال:",options:["تامة","ناقصة","جامدة","لا تعمل"],ans:1,exp:"ناقصة تفيد الاستمرار."},
+                    {q:"ما زال الماء من الإناء. زال:",options:["تامة","ناقصة","حرف","استمرار"],ans:0,exp:"تامة مضارعها يزول والماء فاعل."},
+                    {q:"ليس المؤمن بكاذب. نوع الخبر:",options:["مفرد","شبه جملة","جملة","مضاف"],ans:0,exp:"مفرد، الباء حرف جر زائد."},
+                    {q:"كاد القطار يخرج. حكم اقتران كاد بأن:",options:["يجب","يمتنع","يقل","يكثر"],ans:2,exp:"كاد وكرب يقل."},
+                    {q:"عسى الله أن يرحمنا. حكم اقتران عسى:",options:["يجب","يمتنع","يكثر","يقل"],ans:2,exp:"عسى وأوشك يكثر."},
+                    {q:"أخذ الطالب يقرأ. أخذ:",options:["تامة","ناقصة","جامدة","ماضية فقط"],ans:1,exp:"ناقصة لأن خبرها جملة فعلية مضارعة."},
+                    {q:"أخذ الطالب الكتاب. الطالب:",options:["اسم أخذ","فاعل","مبتدأ","مفعول به"],ans:1,exp:"تامة لعدم وجود خبر جملة فعلية."},
+                    {q:"شرع المعلم أن يشرح. الجملة:",options:["صحيحة","خاطئة","مبتدأ","لا شيء"],ans:1,exp:"خاطئة، أفعال الشروع يمتنع اقتران خبرها بأن."},
+                    {q:"حرى العلم أن ينتشر. حكم حرى:",options:["يمتنع","يجب","يكثر","يقل"],ans:1,exp:"حرى واخلولق يجب اقتران خبرهما بأن."},
+                    {q:"كن جميلاً. اسم كن:",options:["جميلا","أنت مستتر","الكاف","محذوف"],ans:1,exp:"ضمير مستتر تقديره أنت."},
+                    {q:"أمسينا وأمسى الملك لله. أمسينا:",options:["تامة","ناقصة","جامدة","حرف"],ans:0,exp:"تامة، نا الفاعلين فاعل."},
+                    {q:"يوشك أن يقع. يوشك:",options:["جامد","يتصرف تماماً","ناقص التصرف","أمر"],ans:2,exp:"كاد وأوشك يأتي منهما ماض ومضارع فقط."},
+                    {q:"لو ظل الخلاف لأدى لقطيعة. ظل:",options:["تامة","ناقصة","زائدة","لا عمل لها"],ans:0,exp:"تامة بمعنى استمر وبقي، الخلاف فاعل."},
+                    {q:"أصبحنا وأصبح الملك لله. الملك:",options:["فاعل","اسم أصبح","مبتدأ","خبر"],ans:1,exp:"الثانية ناقصة فاسمها الملك."},
+                    {q:"عسى الطالبان أن ينجحا. ينجحا:",options:["مرفوع","منصوب بحذف النون","مجزوم","مبني"],ans:1,exp:"مضارع منصوب بأن وعلامة النصب حذف النون."},
+                    {q:"كرب الظلام يزول. كرب من أفعال:",options:["الشروع","الرجاء","المقاربة","التحول"],ans:2,exp:"كاد، كرب، أوشك (مقاربة)."},
+                    {q:"طفق العمال يعملون. حكم الاقتران بأن:",options:["يجب","يكثر","يقل","يمتنع"],ans:3,exp:"طفق من أفعال الشروع، يمتنع."},
+                    {q:"ظل الجندي في موقعه. في موقعه:",options:["خبر مفرد","خبر شبه جملة","حال","نعت"],ans:1,exp:"الجار والمجرور في محل نصب خبر ظل."},
+                    {q:"تكون الحياة جميلة حيث يكون الحب. يكون الثانية:",options:["ناقصة","تامة","زائدة","جامدة"],ans:1,exp:"تامة بمعنى يوجد، الحب فاعل."},
+                    {q:"من انفك الطالب يذاكر. انفك تفيد:",options:["الاستمرار","النفي","التحول","الرجاء"],ans:0,exp:"أخوات كان (ما زال، ما انفك، ما فتئ، ما برح) تفيد الاستمرار."},
+                    {q:"ما فتئ الحارس يقظاً. إعراب يقظاً:",options:["حال","خبر فتئ","مفعول به","تمييز"],ans:1,exp:"خبر الفعل الناقص منصوب."},
+                    {q:"قال تعالى: وكان حقا علينا نصر المؤمنين. اسم كان:",options:["حقا","نصر","المؤمنين","مستتر"],ans:1,exp:"نصر هو اسم كان مؤخر مرفوع."},
+                    {q:"أليس الله بأحكم الحاكمين؟ خبر ليس:",options:["شبه جملة","مفرد","جملة","ظرف"],ans:1,exp:"الباء حرف جر زائد، الخبر مفرد."},
+                    {q:"بات القمر نوره ساطع. نوع الخبر:",options:["مفرد","جملة فعلية","جملة اسمية","شبه جملة"],ans:2,exp:"نوره ساطع مبتدأ وخبر في محل نصب خبر بات."},
+                    {q:"أمسى الطالب يقرأ. خبر أمسى:",options:["مفرد","جملة فعلية","جملة اسمية","شبه جملة"],ans:1,exp:"الجملة الفعلية (يقرأ هو)."},
+                    {q:"إنشاء المهندس يبني. يبني:",options:["خبر إنشا","جملة فعلية خبر أنشأ","حال","نعت"],ans:1,exp:"أنشأ من أفعال الشروع بمعنى بدأ."},
+                    {q:"أنشأ المهندس العمارة. المهندس:",options:["اسم أنشأ","فاعل","مبتدأ","خبر"],ans:1,exp:"تامة لعدم وجود مضارع."},
+                    {q:"هب العمال يعملون. هب فعل:",options:["مقاربة","رجاء","شروع","تحول"],ans:2,exp:"من أفعال الشروع."},
+                    {q:"اخلولق المطر أن يسقط. اخلولق تفيد:",options:["المقاربة","الرجاء","الشروع","الاستمرار"],ans:1,exp:"عسى، حرى، اخلولق تفيد الرجاء."},
+                    {q:"جعل المدرس يشرح. جعل تفيد:",options:["التحول","المقاربة","الشروع","اليقين"],ans:2,exp:"هنا ناقصة تفيد الشروع بمعنى بدأ."},
+                    {q:"جعلت النجار الخشب باباً. جعلت:",options:["تامة تنصب مفعولين","ناقصة","شروع","رجاء"],ans:0,exp:"بمعنى حولت فهي تامة وليست شروع."},
+                    {q:"عسى الكرب أن ينفرج. أن ينفرج في محل:",options:["رفع خبر","نصب خبر","نصب حال","جر"],ans:1,exp:"المصدر المؤول في محل نصب خبر عسى."},
+                    {q:"يكاد سناه يذهب بالأبصار. يكاد:",options:["متصرف تماما","ناقص التصرف","جامد","تام"],ans:1,exp:"يأتي ماض ومضارع فقط."},
+                    {q:"لستم بخاسرين. اسم ليس:",options:["الضمير تم","مستتر","خاسرين","الباء"],ans:0,exp:"التاء ضمير متصل اسم ليس."},
+                    {q:"أضحى بيننا المخلصون. المخلصون:",options:["مبتدأ","فاعل","اسم أضحى مؤخر","خبر"],ans:2,exp:"اسم أضحى تأخر وجوباً/جوازاً."},
+                    {q:"صيرت الطين خزفاً. الفعل صار/صير هنا:",options:["ناقص","تام","شروع","مقاربة"],ans:1,exp:"صير التامة التي تنصب مفعولين أصلها صار."},
+                    {q:"ما دام الظلم قائما فلن نتقدم. الظلم:",options:["فاعل","اسم ما دام","مبتدأ","خبر"],ans:1,exp:"ما دام ناقصة اسمها الظلم وخبرها قائماً."}
+                ]
+            },
+            sec1_balagha1: {
+                title: "البلاغة: علم البيان والتشبيه (40 سؤالاً)", grade: "الصف الأول الثانوي",
+                content: `<div class="academic-content"><h2 class="section-title">التشبيه وأسرار الجمال</h2><div class="rule-box">التدريب الشامل على تحديد أركان التشبيه، أنواعه المفردة والمركبة، وسر الجمال.</div></div>`,
+                quiz: [
+                    {q:"الجندي أسد في الشجاعة. نوع التشبيه:",options:["بليغ","مجمل","مفصل","ضمني"],ans:1,exp:"ذكرت الأركان الثلاثة: الجندي، أسد، الشجاعة وحذفت الأداة = مجمل."},
+                    {q:"الأم مدرسة. تشبيه:",options:["مفصل","مجمل","بليغ","تمثيلي"],ans:2,exp:"المشبه والمشبه به فقط."},
+                    {q:"العمر مثل الضيف. التشبيه:",options:["مفصل","مجمل","بليغ","ضمني"],ans:1,exp:"عمر، مثل، ضيف (3 أركان = مجمل)."},
+                    {q:"أنت نجم في رفعة. نوع التشبيه:",options:["مفصل","مجمل","بليغ","تمثيلي"],ans:1,exp:"أنت (مشبه)، نجم (مشبه به)، في رفعة (وجه الشبه) = مجمل 3 أركان."},
+                    {q:"العلم كالنور. نوعه:",options:["مفصل","مجمل","بليغ","ضمني"],ans:1,exp:"3 أركان."},
+                    {q:"يهز الجيش حولك جانبيه كما نفضت جناحيها العقاب. نوعه:",options:["مفصل","مجمل","بليغ","تمثيلي"],ans:3,exp:"تشبيه صورة بصورة."},
+                    {q:"من يهن يسهل الهوان عليه.. ما لجرح بميت إيلام. تشبيه:",options:["بليغ","ضمني","تمثيلي","مجمل"],ans:1,exp:"حكمة ألقيت لتأكيد المعنى بدون أداة."},
+                    {q:"سر الجمال في (الكتاب صديقي):",options:["التوضيح","التجسيم","التشخيص","التعظيم"],ans:2,exp:"غير عاقل بعاقل = تشخيص."},
+                    {q:"سر الجمال في (الصحة تاج):",options:["التوضيح","التجسيم","التشخيص","التوكيد"],ans:1,exp:"معنوي بمادي = تجسيم."},
+                    {q:"سر الجمال في (العدل حلم جميل):",options:["التوضيح","التجسيم","التشخيص","التوكيد"],ans:0,exp:"معنوي بمعنوي = توضيح."},
+                    {q:"تألق كالبدر سناء. الأركان:",options:["2","3","4","1"],ans:2,exp:"الضمير المستتر، الكاف، البدر، سناء (4 مفصل)."},
+                    {q:"كأنك شمس. التشبيه:",options:["مفصل","مجمل","بليغ","ضمني"],ans:1,exp:"كأن، الكاف، شمس (3 أركان = مجمل)."},
+                    {q:"وقف الجندي صخرة. تشبيه بليغ صورته:",options:["مبتدأ وخبر","مضاف ومضاف إليه","حال وصاحبها","مفعول مطلق"],ans:2,exp:"وقف الجندي (كيف؟) صخرة (حال)."},
+                    {q:"نور العلم. تشبيه بليغ صورته:",options:["مبتدأ وخبر","إضافة المشبه به للمشبه","حال","مفعول مطلق"],ans:1,exp:"مضاف ومضاف إليه (شبه العلم بالنور)."},
+                    {q:"تفوق تفوق العباقرة. تشبيه بليغ صورته:",options:["مبتدأ وخبر","مضاف","حال","مفعول مطلق"],ans:3,exp:"تفوق تفوق."},
+                    {q:"إن السفينة لا تجري على اليبس. نوع التشبيه قبلها:",options:["ضمني","تمثيلي","بليغ","مفصل"],ans:0,exp:"تأتي كدليل وحكمة في الضمني."},
+                    {q:"أركان التشبيه الأساسية التي لا تحذف:",options:["الأداة ووجه الشبه","المشبه والمشبه به","المشبه والأداة","لا شيء"],ans:1,exp:"الطرفان الأساسيان."},
+                    {q:"التشبيه التمثيلي وجه الشبه فيه يكون:",options:["مفرداً","منتزعاً من متعدد","محذوفاً","أداة"],ans:1,exp:"صورة مركبة."},
+                    {q:"(وليل كموج البحر). الأداة هنا:",options:["ليل","الكاف","موج","البحر"],ans:1,exp:"الكاف حرف تشبيه."},
+                    {q:"تحذف الأداة ووجه الشبه في التشبيه:",options:["المفصل","المجمل","البليغ","الضمني"],ans:2,exp:"لأنه أبلغ الأنواع."},
+                    {q:"ترجو النجاة ولم تسلك مسالكها. البيت فيه تشبيه:",options:["تمثيلي","ضمني","بليغ","مجمل"],ans:1,exp:"اكتمل بـ إن السفينة لا تجري."},
+                    {q:"سيذكرني قومي إذا جد جدهم وفي الليلة الظلماء يفتقد البدر. تشبيه:",options:["ضمني","تمثيلي","بليغ","مفصل"],ans:0,exp:"دليل ضمني."},
+                    {q:"فإنك شمس والملوك كواكب. تشبيه:",options:["بليغ","مفصل","مجمل","ضمني"],ans:2,exp:"مجمل لوجود الأداة في الملوك كواكب."},
+                    {q:"العالم سراج أمته في الهداية. التشبيه:",options:["مفصل","مجمل","بليغ","تمثيلي"],ans:1,exp:"العالم، سراج، الهداية (3 أركان)."},
+                    {q:"الكلمة الطيبة كالشجرة الطيبة. تشبيه:",options:["مفصل","مجمل","بليغ","ضمني"],ans:1,exp:"كلمة، كاف، شجرة (3)."},
+                    {q:"الناس سواسية كأسنان المشط. تشبيه:",options:["مفصل","مجمل","بليغ","تمثيلي"],ans:0,exp:"الناس، الكاف، أسنان، سواسية (4)."},
+                    {q:"كم وجوه مثل النهار ضياء. تشبيه:",options:["مفصل","مجمل","بليغ","ضمني"],ans:0,exp:"وجوه، مثل، نهار، ضياء (4)."},
+                    {q:"كأن أخلاقك في لطفها ورقة فيها نسيم الصباح. تشبيه:",options:["مفصل","مجمل","بليغ","تمثيلي"],ans:0,exp:"4 أركان موجودة."},
+                    {q:"هو بحر سماحة. تشبيه:",options:["مفصل","مجمل","بليغ","ضمني"],ans:1,exp:"هو، بحر، سماحة (3)."},
+                    {q:"كأن مثار النقع فوق رؤوسنا وأسيافنا ليل تهاوى كواكبه. تشبيه:",options:["بليغ","مجمل","تمثيلي","ضمني"],ans:2,exp:"صورة بصورة، والآداة (كأن) في الأول."},
+                    {q:"وما المرء إلا كالشهاب وضوئه يحور رمادا بعد إذ هو ساطع. التشبيه:",options:["تمثيلي","ضمني","مجمل","مفصل"],ans:0,exp:"حالة المرء بحالة الشهاب."},
+                    {q:"أنت كالليث في الشجاعة والإقدام. التشبيه:",options:["مفصل","مجمل","بليغ","ضمني"],ans:0,exp:"4 أركان موجودة."},
+                    {q:"والموج كمكاسر الأشبال. التشبيه:",options:["مجمل","مفصل","بليغ","تمثيلي"],ans:0,exp:"3 أركان."},
+                    {q:"قلوب كالحجارة أو أشد قسوة. التشبيه:",options:["مفصل","مجمل","بليغ","تمثيلي"],ans:0,exp:"قلوب، كاف، حجارة، قسوة (4)."},
+                    {q:"من أمثلة التشبيه الضمني:",options:["أنت بحر","يهز الجيش","من يهن يسهل الهوان","نور العلم"],ans:2,exp:"حكمة ودليل."},
+                    {q:"من أمثلة التشبيه التمثيلي:",options:["الجيش أسد","كما نفضت العقاب","الأم مدرسة","العمر ضيف"],ans:1,exp:"صورة الطائر ينفض جناحيه بصورة الجيش."},
+                    {q:"التشبيه الذي يحذف منه المشبه به يسمى:",options:["بليغ","ضمني","استعارة مكنية","مجمل"],ans:2,exp:"إذا حذف أحد الركنين صار استعارة."},
+                    {q:"(واعتصموا بحبل الله). كلمة حبل فيها:",options:["تشبيه بليغ","تشبيه مجمل","استعارة تصريحية","مجمل"],ans:2,exp:"حذف المشبه (الدين) وصرح بالمشبه به."},
+                    {q:"أداة التشبيه قد تكون:",options:["حرفاً","اسماً","فعلاً","جميع ما سبق"],ans:3,exp:"الكاف (حرف)، مثل (اسم)، يضارع (فعل)."},
+                    {q:"أقوى أنواع التشبيه المفرد:",options:["المفصل","المجمل","البليغ","المرسل"],ans:2,exp:"لادعاء أن المشبه هو عين المشبه به."}
+                ]
+            },
+            sec1_adab1: {
+                title: "الأدب: العصر الجاهلي (40 سؤالاً)", grade: "الصف الأول الثانوي",
+                content: `<div class="academic-content"><h2 class="section-title">بيئة وأدب الجاهلية</h2><div class="rule-box">التدريب المكثف على كافة خصائص الشعر والنثر في العصر الجاهلي.</div></div>`,
+                quiz: [
+                    {q:"سُمي العصر الجاهلي بهذا الاسم نسبة إلى:",options:["الجهل بالقراءة","الجهالة وهي الحماقة","تجاهلهم للرسل","الجهل بالأنساب"],ans:1,exp:"الجهالة هي الحماقة والطيش وفعل القبيح بعلم."},
+                    {q:"يمتد العصر الجاهلي الموثق أدبياً قبل الإسلام بحوالي:",options:["150 سنة","قرنين","300 سنة","ألف عام"],ans:0,exp:"الفترة الموثقة شعرياً وأدبياً تقدر بـ 150 عاماً."},
+                    {q:"أهم قسمين للعرب من حيث الأصل:",options:["عدنانيون وقحطانيون","أوس وخزرج","قريش وثقيف","بدو وحضر"],ans:0,exp:"عرب الشمال (عدنانيون) وعرب الجنوب (قحطانيون)."},
+                    {q:"من أشهر الأسواق الأدبية:",options:["سوق عكاظ","سوق الفسطاط","سوق الحميدية","الذهب"],ans:0,exp:"عكاظ وذو المجاز ومجنة لإنشاد الشعر."},
+                    {q:"تعتبر (المعلقات) من أبرز فنون:",options:["النثر","الشعر","الخطابة","الأمثال"],ans:1,exp:"قصائد طوال من أعظم ما أنتج الشعر."},
+                    {q:"الرأي الراجح في سبب تسمية المعلقات:",options:["كتبت بماء الذهب","علقت على الكعبة","علقت بالأذهان لجودتها","علقت على رقاع"],ans:2,exp:"لأنها تعلق بالأذهان والقلوب."},
+                    {q:"تبدأ القصيدة الجاهلية غالباً بـ:",options:["وصف الرحلة","البكاء على الأطلال والغزل","الغرض الأساسي","الحكمة"],ans:1,exp:"المنهج: تبدأ بالغزل والبكاء على الأطلال."},
+                    {q:"من خصائص الألفاظ في الشعر الجاهلي:",options:["استعمال المحسنات المتكلفة","جودة استعمالها في معانيها","الغموض","ألفاظ أعجمية"],ans:1,exp:"جودة استعمال الألفاظ بدون تكلف."},
+                    {q:"المعاني في الشعر الجاهلي تتميز بـ:",options:["المبالغة","التعقيد","الوضوح مع قلة التأنق في الترتيب","الخيال"],ans:2,exp:"وضوح المعاني، دون تأنق في الترتيب."},
+                    {q:"من أشهر شعراء المعلقات:",options:["شوقي","امرؤ القيس","حسان","جرير"],ans:1,exp:"امرؤ القيس (أمير شعراء العصر الجاهلي)."},
+                    {q:"نثر موجز يصيب المعنى وله مورد ومضرب:",options:["الخطابة","الوصايا","الأمثال","المقالة"],ans:2,exp:"المثل: قول موجز سائر له مورد ومضرب."},
+                    {q:"خطبة (قس بن ساعدة) اشتهرت لأنها:",options:["أول من قال أما بعد","تأملت في الكون","جميع ما سبق","دعت للقتال"],ans:2,exp:"من أبلغ الخطب ودعت للتأمل."},
+                    {q:"الخيال في الشعر الجاهلي كان:",options:["مستمداً من البيئة المحيطة","من اليونان","معدوماً","معقداً"],ans:0,exp:"يعكس البيئة الجغرافية في التشبيهات."},
+                    {q:"من خصائص النثر الجاهلي:",options:["الدقة والإيجاز","التطويل","الخيال الشعري","خلوه من المحسنات"],ans:0,exp:"الدقة، سلامة الفكر، الإيجاز."},
+                    {q:"الغرض الشعري الأكثر انتشاراً بسبب الحروب:",options:["الوصف","الفخر والحماسة","الزهد","الاعتذار"],ans:1,exp:"العصبية القبلية نشرت الفخر والهجاء."},
+                    {q:"(رجع بخفي حنين) يعتبر:",options:["خطبة","قصيدة","مثلاً","وصية"],ans:2,exp:"مثل يضرب عند الرجوع بالخيبة."},
+                    {q:"عرف العرب في الجاهلية بـ:",options:["الفراسة والقيافة","بناء السفن","الزراعة المتقدمة","الفلسفة"],ans:0,exp:"الفراسة (معرفة الأخلاق من الهيئة) والقيافة (تتبع الأثر)."},
+                    {q:"المنهج البنائي للقصيدة يدل على:",options:["تفكك القصيدة وتعدد الأغراض","الوحدة العضوية","الاقتصار على غرض","تأثرهم بالفرس"],ans:0,exp:"تعدد الأغراض جعلها مفككة."},
+                    {q:"لماذا لم يصلنا الشعر الجاهلي كاملاً؟",options:["تعمدوا حرقه","ضعف التدوين والاعتماد على الرواية","لغتهم صعبة","لا يوجد شعراء"],ans:1,exp:"الاعتماد كان على الحفظ."},
+                    {q:"أصحاب المعلقات يبلغ عددهم على الأرجح:",options:["ثلاثة","سبعة أو عشرة","خمسون","مائة"],ans:1,exp:"المشهور سبعة وأضاف البعض ثلاثة."},
+                    {q:"البيئة الجغرافية للعرب شملت:",options:["الحجاز ونجد واليمن","الشام ومصر","العراق وفارس","الروم"],ans:0,exp:"شبه الجزيرة العربية أقسامها خمسة."},
+                    {q:"الوصية تختلف عن الخطبة في أنها:",options:["تقال لجمهور كبير","تعتمد على الخيال","يمكن أن تقال لفرد وتكتب","تخلو من المحسنات"],ans:2,exp:"الوصية توجه لفرد أو جماعة ويمكن كتابتها."},
+                    {q:"أقسام الوصية:",options:["مقدمة وموضوع وخاتمة","مقدمة فقط","خاتمة وموضوع","مورد ومضرب"],ans:0,exp:"تتكون من مقدمة، موضوع، خاتمة."},
+                    {q:"من أشهر الوصايا في الجاهلية:",options:["وصية أمامة بنت الحارث","خطبة الوداع","معلقة عنترة","قس بن ساعدة"],ans:0,exp:"وصية أمامة بنت الحارث لابنتها."},
+                    {q:"الحكمة قول موجز يعبر عن:",options:["خيال واسع","تجربة وخبرة حقيقية","قصة خيالية","مورد ومضرب"],ans:1,exp:"خلاصة تجربة في الحياة."},
+                    {q:"الفرق بين المثل والحكمة:",options:["المثل له مورد ومضرب","الحكمة لها مورد ومضرب","لا فرق بينهما","المثل طويل"],ans:0,exp:"المثل يرتبط بقصة (مورد)."},
+                    {q:"العرب قبل الإسلام عرفوا من الديانات:",options:["اليهودية والمسيحية والوثنية","الإسلام فقط","لم يعرفوا أدياناً","البوذية"],ans:0,exp:"وجدت أديان سماوية بجانب الوثنية الحنيفة."},
+                    {q:"الشعر الجاهلي يعتبر:",options:["سجل لعادات العرب وحياتهم","خيالاً لا يمت للواقع","تاريخاً مفصلاً للأمم الأخرى","مكتوباً بالذهب"],ans:0,exp:"ديوان العرب وسجل حياتهم."},
+                    {q:"الشاعر الجاهلي كان يصف في رحلته:",options:["الناقة والصحراء والحيوانات","المدن الحديثة","الأساطير اليونانية","الفضاء"],ans:0,exp:"يصف ما يحيط به في بيئته."},
+                    {q:"تعددت الأغراض في القصيدة الجاهلية بسبب:",options:["حياة الحل والترحال","عدم معرفتهم بالشعر","تقليدهم للفرس","ضعف الذاكرة"],ans:0,exp:"حياتهم لم تكن مستقرة، فتعددت المشاهد المتأثرة بها."},
+                    {q:"من شعراء الفخر والحماسة المشهورين:",options:["عنترة بن شداد","حسان بن ثابت","الفرزدق","أحمد شوقي"],ans:0,exp:"عنترة اشتهر بالفخر والغزل العفيف."},
+                    {q:"السجع في النثر الجاهلي يعني:",options:["توافق فواصل الجمل في الحرف الأخير","تضاد الكلمات","المبالغة","الخيال"],ans:0,exp:"اتفاق النهايات يعطي جرساً موسيقياً."},
+                    {q:"الازدواج في النثر هو:",options:["تقطيع الجمل تقطيعاً متوازناً","التضاد","استخدام كلمات أعجمية","الشعر"],ans:0,exp:"من المحسنات البديعية اللفظية في النثر."},
+                    {q:"الاعتماد في حفظ الأدب الجاهلي كان على:",options:["الطباعة","الرواية الشفوية","النقش على الحجر","البرديات"],ans:1,exp:"لعدم انتشار التدوين."},
+                    {q:"المقدمة الطللية تعني:",options:["البكاء على الديار المتهدمة","وصف الرحلة","الفخر بالنفس","الهجاء"],ans:0,exp:"الأطلال هي بقايا ديار المحبوبة."},
+                    {q:"الشعر الجاهلي امتاز بـ:",options:["الصدق الفني","التكلف الشديد","الغموض التام","استحالة الفهم"],ans:0,exp:"كان يعبر بصدق عن بيئتهم."},
+                    {q:"(إنك لا تجني من الشوك العنب) يعتبر:",options:["خطبة","حكمة/مثلاً","قصيدة","وصية"],ans:1,exp:"يضرب لمن يرجو الخير من منبع الشر."},
+                    {q:"فن الخطابة ازدهر في الجاهلية بسبب:",options:["حرية القول وحاجة القبائل","انتشار الطباعة","حبهم للخيال","كثرة المدارس"],ans:0,exp:"دواعي الحرب والصلح والمفاخرة."},
+                    {q:"من عناصر الخطبة المتميزة:",options:["قصر الجمل وتنوع الأسلوب","الطول الشديد","الاعتماد على الخيال فقط","الغموض"],ans:0,exp:"للإقناع والإمتاع."},
+                    {q:"الغزل العذري (العفيف) يصف:",options:["أخلاق المحبوبة ومشاعر الحب","المفاتن الحسية","الحروب","الناقة"],ans:0,exp:"عكس الغزل الصريح."}
+                ]
+            },
+            prep1_nahw1: {
+                title: "النحو الإعدادي: أقسام الكلام (40 سؤالاً)", grade: "الصف الأول الإعدادي",
+                content: `<div class="academic-content"><h2 class="section-title">التأسيس الذهبي</h2><div class="rule-box">بنك أسئلة مكثف لطلاب الإعدادية لإتقان التفرقة بين الاسم والفعل والحرف وإعراب الجمل.</div></div>`,
+                quiz: [
+                    {q:"كلمة (المدرسة) نوعها:",options:["فعل","اسم","حرف","ظرف"],ans:1,exp:"اسم يقبل التاء المربوطة."},
+                    {q:"من علامات المضارع:",options:["تاء الفاعل","السين وسوف","التنوين","حرف الجر"],ans:1,exp:"سيكتب، سوف يكتب."},
+                    {q:"إلى، من، عن، تسمى حروف:",options:["عطف","جر","نصب","جزم"],ans:1,exp:"تجر الأسماء."},
+                    {q:"الجملة (أشرقت الشمس):",options:["اسمية","فعلية","شبه جملة","ظرفية"],ans:1,exp:"تبدأ بفعل ماض."},
+                    {q:"الاسم المرفوع في بداية الجملة الاسمية:",options:["مفعول به","فاعل","مبتدأ","خبر"],ans:2,exp:"الركن الأول مبتدأ."},
+                    {q:"كلمة (اكتبْ) فعل نوعه:",options:["ماض","مضارع","أمر","اسم"],ans:2,exp:"طلب حدوث فعل."},
+                    {q:"علامة الاسم في (كتاباً):",options:["أل","التاء","التنوين","الجر"],ans:2,exp:"التنوين يختص بالأسماء."},
+                    {q:"الركنان الأساسيان للجملة الفعلية:",options:["مبتدأ وخبر","فعل وفاعل","فعل ومفعول","فاعل ومفعول"],ans:1,exp:"لا فعل بدون فاعل."},
+                    {q:"(قد أفلح المؤمنون). أفلح:",options:["اسم","فعل ماض","مضارع","حرف"],ans:1,exp:"مسبوق بقد."},
+                    {q:"المبتدأ والخبر دائماً:",options:["منصوبان","مجروران","مرفوعان","مجزومان"],ans:2,exp:"حكمهما الرفع."},
+                    {q:"سوف تدخل على:",options:["الاسم","الماضي","المضارع","الأمر"],ans:2,exp:"للاستقبال."},
+                    {q:"التاء في (لعبْتُ) تسمى:",options:["تاء التأنيث","تاء الفاعل","أصلية","مربوطة"],ans:1,exp:"متحركة في محل رفع."},
+                    {q:"يا رجل. علامة الاسم هنا:",options:["التنوين","النداء","الإسناد","الجر"],ans:1,exp:"دخول أداة نداء."},
+                    {q:"الكلمة التي لا يتم معناها إلا بغيرها:",options:["الاسم","الفعل","الحرف","الظرف"],ans:2,exp:"تعريف الحرف."},
+                    {q:"الشجرة مثمرة. مثمرة تعرب:",options:["فاعل","مبتدأ","خبر","نعت"],ans:2,exp:"تتمم المعنى."},
+                    {q:"الجملة الاسمية تتكون من:",options:["فعل وفاعل","مبتدأ وخبر","حرف واسم","لا شيء"],ans:1,exp:"الركنان الأساسيان."},
+                    {q:"علامة رفع المبتدأ المفرد:",options:["الألف","الواو","الضمة","الفتحة"],ans:2,exp:"الضمة للمفرد وجمع التكسير."},
+                    {q:"الفعل الماضي دائماً:",options:["مرفوع","منصوب","مبني","مجزوم"],ans:2,exp:"يبنى على الفتح أو السكون أو الضم."},
+                    {q:"قرأ الطالب الدرس. الدرس:",options:["فاعل","مبتدأ","مفعول به","خبر"],ans:2,exp:"وقع عليه فعل الفاعل."},
+                    {q:"كلمة (إلى) تعتبر:",options:["اسماً","فعلاً","حرف جر","عطف"],ans:2,exp:"تجر ما بعدها."},
+                    {q:"كلمة (تَحقيق) نوعها:",options:["فعل ماض","فعل مضارع","اسم","حرف"],ans:2,exp:"تقبل دخول الـ (التحقيق)."},
+                    {q:"الفعل (يقرأ) يقبل دخول:",options:["تاء الفاعل","تاء التأنيث آخرة","لم ولن","التنوين"],ans:2,exp:"لأنه مضارع يقبل الجوازم والنواصب."},
+                    {q:"الاسم المجرور يسبق بـ:",options:["حرف نصب","حرف جر","فعل","مبتدأ"],ans:1,exp:"حروف الجر تجر الأسماء."},
+                    {q:"الفاعل دائماً يكون:",options:["مرفوعا","منصوبا","مجرورا","مبنيا"],ans:0,exp:"الفاعل من المرفوعات."},
+                    {q:"(في المدرسة طلاب). المبتدأ هنا:",options:["في","المدرسة","طلاب","مستتر"],ans:2,exp:"تأخر المبتدأ (طلاب) نكرة."},
+                    {q:"(قد) تدخل على:",options:["الاسم","الفعل الماضي والمضارع","الحرف","الأمر"],ans:1,exp:"حرف تحقيق للمضي وتقليل للمضارع."},
+                    {q:"تاء التأنيث تتصل بالفعل:",options:["الماضي","المضارع","الأمر","الاسم"],ans:0,exp:"في آخر الماضي الساكنة (كتبَتْ)."},
+                    {q:"كلمة (تطوير) نوعها:",options:["فعل ماض","فعل أمر","مضارع","اسم"],ans:3,exp:"تقبل الـ (التطوير)."},
+                    {q:"تاء الفاعل (كتبتُ) تعرب:",options:["حرف مبني","ضمير متصل فاعل","مفعول به","خبر"],ans:1,exp:"في محل رفع فاعل."},
+                    {q:"(الطالبان مجتهدان). علامة الرفع:",options:["الضمة","الواو","الألف","النون"],ans:2,exp:"لأنه مثنى يرفع بالألف."},
+                    {q:"(لن ينجح الكسول). ينجح:",options:["مرفوع","مجزوم","منصوب","مبني"],ans:2,exp:"مسبوق بلن الناصبة."},
+                    {q:"(المعلمون مخلصون). المبتدأ مرفوع بـ:",options:["الضمة","الألف","الواو","ثبوت النون"],ans:2,exp:"جمع مذكر سالم يرفع بالواو."},
+                    {q:"(لم يكتبْ). يكتب:",options:["مرفوع","مجزوم بالسكون","منصوب","مبني"],ans:1,exp:"مسبوق بلم الجازمة."},
+                    {q:"من حروف العطف:",options:["و، ف، ثم، أو","في، من، إلى","أن، لن، كي","لم، لا"],ans:0,exp:"تفيد الربط والمشاركة."},
+                    {q:"الجملة الفعلية (شرب الولد اللبن). اللبن:",options:["فاعل","مفعول به منصوب","خبر","مبتدأ"],ans:1,exp:"وقع عليه فعل الشرب."},
+                    {q:"(المعلمات نشيطات). نشيطات مرفوعة بـ:",options:["الألف","الواو","الضمة","النون"],ans:2,exp:"جمع المؤنث السالم يرفع بالضمة."},
+                    {q:"(ذاكرْ دروسك). الفاعل هنا:",options:["دروسك","الكاف","ضمير مستتر تقديره أنت","لا يوجد"],ans:2,exp:"فعل الأمر للمفرد المذكر فاعله مستتر وجوباً."},
+                    {q:"علامة الجر الأصلية هي:",options:["الفتحة","الياء","الكسرة","السكون"],ans:2,exp:"الكسرة للمفرد وجمع التكسير والمؤنث السالم."},
+                    {q:"الكلمة التي تدل على حدث مرتبط بزمن:",options:["الاسم","الفعل","الحرف","الجملة"],ans:1,exp:"الحدث والزمن هما ركنا الفعل."},
+                    {q:"(والله لأجتهدن). القسم من علامات:",options:["الاسم","الفعل المضارع","الفعل الماضي","جميع ما سبق"],ans:0,exp:"حروف القسم حروف جر تدخل على الأسماء (واللهِ)."}
+                ]
+            },
+            prep1_emla1: {
+                title: "الإملاء: قواعد الهمزات (40 سؤالاً)", grade: "الصف الأول الإعدادي",
+                content: `<div class="academic-content"><h2 class="section-title">همزة القطع وألف الوصل</h2><div class="rule-box">التدريب المكثف على مواضع الهمزات، كتابة ابن، والهمزة المتطرفة.</div></div>`,
+                quiz: [
+                    {q:"أي الكلمات تبدأ بهمزة قطع؟",options:["استخراج","انتصار","أحمد","اسم"],ans:2,exp:"الأسماء قطع عدا التسعة."},
+                    {q:"(اكتبْ) وصل لأنها:",options:["ماضي ثلاثي","أمر ثلاثي","ماضي رباعي","خماسي"],ans:1,exp:"أمر من كتب."},
+                    {q:"(إحسان) قطع لأنها:",options:["مصدر سداسي","مصدر رباعي","اسم موصول","حرف"],ans:1,exp:"مصدر من أحسن."},
+                    {q:"أي الحروف يبدأ بوصل؟",options:["إلى","أن","الـ التعريف","إن"],ans:2,exp:"الـ فقط."},
+                    {q:"المصدر (استخدام) وصل لأنه من فعل:",options:["ثلاثي","رباعي","خماسي","سداسي"],ans:3,exp:"استخدم (6 أحرف)."},
+                    {q:"نداء الجلالة بـ (يا) نكتب:",options:["يا الله","يألله","يا اللة","يا أللّه"],ans:3,exp:"تتحول الوصل لقطع."},
+                    {q:"الجملة الصحيحة إملائياً:",options:["إنتصر الجيش","استخرج النفط","إسمي محمد","أبن أخي"],ans:1,exp:"استخرج سداسي وصل."},
+                    {q:"(أنا) قطع لأنها:",options:["اسم/ضمير","فعل","حرف","ظرف"],ans:0,exp:"الضمائر أسماء."},
+                    {q:"(اثنين) وصل لأنها:",options:["أسماء تسعة","حرف","فعل","مصدر"],ans:0,exp:"شاذة عن الأسماء."},
+                    {q:"المضارع (أستذكرُ) همزته:",options:["وصل","قطع دائماً","حسب الحروف","يجوز"],ans:1,exp:"همزة المضارعة قطع."},
+                    {q:"استمع الطالب. استمع وصل لأنها:",options:["سداسي","ماضي خماسي","أمر","رباعي"],ans:1,exp:"5 حروف (سمع)."},
+                    {q:"ابنة اليم. كلمة (ابنة):",options:["وصل أسماء 9","قطع اسم","وصل فعل","حرف"],ans:0,exp:"من الأسماء المحفوظة."},
+                    {q:"أكرم ضيفك. (أكرم) قطع لأنها:",options:["ماضي 3","أمر رباعي","ماضي 4","مضارع"],ans:1,exp:"أمر الرباعي."},
+                    {q:"إنصاف. قطع لأنها:",options:["مصدر خماسي","مصدر رباعي","علم","أمر"],ans:1,exp:"مصدر أنصف."},
+                    {q:"اِقرأ. وصل لأنها:",options:["أمر 3","ماضي 4","سداسي","اسم"],ans:0,exp:"أمر قرأ."},
+                    {q:"أنت طالب. (أنت) قطع لأنها:",options:["ضمير/اسم","حرف","فعل","مصدر"],ans:0,exp:"الضمائر أسماء."},
+                    {q:"ابتسام طالبة. (ابتسام):",options:["وصل مصدر","قطع علم","وصل أسماء 9","فعل"],ans:1,exp:"المصدر إذا سمي به يكتب قطع."},
+                    {q:"ابتسمت ابتسامة. (ابتسامة):",options:["قطع","وصل مصدر خماسي","فعل","اسم علم"],ans:1,exp:"مصدر غير مسمى به."},
+                    {q:"أخذ. قطع لأنها:",options:["ماضي ثلاثي مهموز","رباعي","أمر","مصدر"],ans:0,exp:"ثلاثي مهموز الأول."},
+                    {q:"المصدر من (أعطى):",options:["اعطاء","إعطاء (قطع)","عطاء","معطي"],ans:1,exp:"رباعي مصدره إعطاء."},
+                    {q:"تحذف ألف (ابن) إذا:",options:["جاءت أول السطر","وقعت بين علمين الثاني أب للأول","ثنيت","أضيفت"],ans:1,exp:"مثل: عمر بن الخطاب."},
+                    {q:"(بسم الله الرحمن الرحيم) حذفت ألف اسم لأنها:",options:["بسملة كاملة","مجرورة","مضافة","علم"],ans:0,exp:"تسقط في البسملة الكاملة فقط."},
+                    {q:"باسم الله أبدأ عملي. الألف بقيت لأن:",options:["بسملة غير كاملة","مرفوعة","فعل","مفعول"],ans:0,exp:"لم تكتمل البسملة."},
+                    {q:"(امرؤ) تكتب همزتها على الواو في حالة:",options:["النصب","الجر","الرفع","الجزم"],ans:2,exp:"جاء امرؤٌ (مرفوعة)."},
+                    {q:"(امرئ) تكتب همزتها على الياء في حالة:",options:["الرفع","النصب","الجر","البناء"],ans:2,exp:"مررت بامرئٍ (مجرورة)."},
+                    {q:"(امرأً) تكتب على الألف في حالة:",options:["الرفع","الجر","النصب","السكون"],ans:2,exp:"رأيت امرأً (منصوبة)."},
+                    {q:"الهمزة المتطرفة تكتب على السطر إذا سُبقت بـ:",options:["مكسور","مضموم","مفتوح","ساكن أو مد"],ans:3,exp:"مثل: شىْء، سماء."},
+                    {q:"كلمة (شاطئ) كتبت على الياء لأن ما قبلها:",options:["مكسور","مفتوح","مضموم","ساكن"],ans:0,exp:"الطاء مكسورة."},
+                    {q:"كلمة (لؤلؤ) كتبت على الواو لأن ما قبلها:",options:["مضموم","مفتوح","مكسور","ساكن"],ans:0,exp:"اللام مضمومة."},
+                    {q:"كلمة (بدأ) كتبت على الألف لأن ما قبلها:",options:["مكسور","مضموم","مفتوح","ساكن"],ans:2,exp:"الدال مفتوحة."},
+                    {q:"كلمة (شيء) الصحيح كتابة الهمزة على:",options:["الياء (شيئ)","السطر (شيء)","الألف","الواو"],ans:1,exp:"لأن الياء قبلها ساكنة."},
+                    {q:"(عبء) تكتب الهمزة على:",options:["السطر","الياء","نبرة","الألف"],ans:0,exp:"الباء ساكنة عبْء."},
+                    {q:"عند تنوين (شيء) بالنصب تكتب:",options:["شيئاً","شيأً","شيءاً","شيئا"],ans:0,exp:"الياء يمكن اتصالها بالألف فتكتب على نبرة."},
+                    {q:"عند تنوين (جزء) بالنصب تكتب:",options:["جزءاً","جزأً","جزءا","جزوءا"],ans:0,exp:"الزاي لا تتصل بما بعدها فتكتب الألف بعد الهمزة."},
+                    {q:"عند تنوين (سماء) بالنصب تكتب:",options:["سماءاً","سماءً","سمائاً","سماؤا"],ans:1,exp:"لا تقع الهمزة بين ألفين."},
+                    {q:"همزة المد (آ) أصلها:",options:["همزة وألف","همزتان","ألفان","ياء"],ans:0,exp:"أصلها (أَا) أو (أَأْ)."},
+                    {q:"كلمة (آداب) أصلها:",options:["أداب","أأداب","أوداب","إداب"],ans:1,exp:"أأداب بهمزتين."},
+                    {q:"(اجتمع) همزتها وصل لأنها:",options:["أمر","سداسي","ماضي خماسي","رباعي"],ans:2,exp:"من خمسة أحرف."},
+                    {q:"(انتصار) الجيش عظيم. (انتصار) طالبة متفوقة. نوع الهمزة:",options:["وصل - وصل","قطع - قطع","وصل - قطع","قطع - وصل"],ans:2,exp:"المصدر وصل، وإذا سمي به صار علماً قطعاً."},
+                    {q:"أداة الاستفهام (أ) همزتها:",options:["وصل","قطع","مد","لا شيء"],ans:1,exp:"حرف، والحروف قطع."}
+                ]
+            },
+            prep1_ta3beer1: {
+                title: "التعبير: الترقيم والصياغة (40 سؤالاً)", grade: "الصف الأول الإعدادي",
+                content: `<div class="academic-content"><h2 class="section-title">فنون الكتابة الإبداعية</h2><div class="rule-box">التدريب المكثف على علامات الترقيم، كتابة البرقية واللافتة، والتعبير الإبداعي.</div></div>`,
+                quiz: [
+                    {q:"توضع (الفاصلة المنقوطة ؛) بين جملتين إذا كانت الثانية:",options:["عكس الأولى","سبباً للأولى أو نتيجة","تكراراً","لا علاقة لها"],ans:1,exp:"تستخدم للتعليل."},
+                    {q:"أفضل طريقة لكتابة المقدمة:",options:["مقدمة محفوظة","تمهيد وسؤال من صميم الفكرة","خاتمة","تركها فارغة"],ans:1,exp:"المقدمة المبتكرة أفضل."},
+                    {q:"بعد (قال رسول الله) نضع:",options:["فاصلة (،)","تعجب (!)","نقطتان (:)","نقطة (.)"],ans:2,exp:"النقطتان بعد القول."},
+                    {q:"توضع الآيات بين:",options:["قوسين ( )","علامتي تنصيص \" \"","شرطتين - -","تعجب ! !"],ans:1,exp:"للنقل الحرفي."},
+                    {q:"الجزء الأكبر في التعبير:",options:["المقدمة","الخاتمة","العرض","العنوان"],ans:2,exp:"يتضمن الأفكار."},
+                    {q:"من شروط الفقرة الجيدة:",options:["أفكار مشتتة","فكرة رئيسية واحدة","بلا ترقيم","سطر واحد"],ans:1,exp:"كل فقرة تعالج فكرة."},
+                    {q:"توضع النقطة (.) في:",options:["نهاية الجملة التامة والفقرة","بين الجمل","بعد السؤال","بداية السطر"],ans:0,exp:"لاكتمال المعنى."},
+                    {q:"الاستشهاد يهدف إلى:",options:["زيادة السطور","تشتيت القارئ","تدعيم الفكرة","إظهار الضعف"],ans:2,exp:"لإعطاء وزن وقوة."},
+                    {q:"الخاتمة يفضل أن تحتوي على:",options:["أفكار جديدة","تلخيص ونصيحة","شعر طويل","مقدمة"],ans:1,exp:"الخاتمة ثمرة الموضوع."},
+                    {q:"أخطاء تنقص الدرجات:",options:["التقسيم لفقرات","الخلط بين القطع والوصل","الترقيم","الخط الجميل"],ans:1,exp:"الأخطاء الإملائية الشائعة."},
+                    {q:"علامة الاستفهام (؟) توضع بعد:",options:["الجملة التعجبية","النهاية","السؤال","المنادى"],ans:2,exp:"للدلالة على السؤال."},
+                    {q:"علامة التعجب (!) توضع بعد:",options:["السؤال","القول","جمل الانفعال والدهشة","الخبر"],ans:2,exp:"ما أجمل!"},
+                    {q:"الجملة الدعائية (صلى الله عليه وسلم) توضع بين:",options:["تنصيص \" \"","شرطتين - -","فاصلتين ؛ ؛","نقطتين : :"],ans:1,exp:"لحصر الجمل الاعتراضية."},
+                    {q:"لترتيب الموضوع يجب:",options:["تحديد العناصر مسبقاً","عشوائية","حفظ","تجاهل الأفكار"],ans:0,exp:"يمنع التشتت."},
+                    {q:"عند الانتقال لفكرة جديدة:",options:["نكمل بدون فواصل","نبدأ فقرة جديدة بمسافة بادئة","نضع نقطتين","استفهام"],ans:1,exp:"دليل بصري للانتقال."},
+                    {q:"يا علي، اجتهد. العلامة بعد (يا علي):",options:["نقطة .","فاصلة ،","نقطتان :","تعجب !"],ans:1,exp:"الفاصلة بعد المنادى."},
+                    {q:"ذاكرت بجد؛ رغبة في التفوق. الفاصلة المنقوطة لأن:",options:["تكملة","تعليل وسبب","عكس","سؤال"],ans:1,exp:"رغبة مفعول لأجله يبين السبب."},
+                    {q:"التعبير الوظيفي يتمثل في:",options:["القصة","المقال","اللافتة والبرقية","الشعر"],ans:2,exp:"لقضاء حاجة عملية مباشرة."},
+                    {q:"شروط اللافتة الجيدة:",options:["التطويل","الإيجاز والوضوح داخل إطار","خط سيء","لا كلمات"],ans:1,exp:"مختصرة وجذابة."},
+                    {q:"لتجنب الضعف في التعبير تجنب:",options:["الحشو والتكرار","الخيال","المرادفات","الشواهد"],ans:0,exp:"يضعف الأسلوب."},
+                    {q:"في البرقية، يكتب في أعلى اليمين:",options:["اسم المرسل إليه وعنوانه","اسم المرسل","موضوع التعبير","التاريخ"],ans:0,exp:"صيغة البرقية الرسمية."},
+                    {q:"في البرقية، يكتب في أسفل اليسار:",options:["اسم المرسل إليه","اسم المرسل وعنوانه","الخاتمة","العنوان"],ans:1,exp:"المرسل في الأسفل."},
+                    {q:"الرسالة الشخصية تختلف عن البرقية في أنها:",options:["أطول وتحتوي على عواطف ومقدمة","أقصر جدا","تكتب في إطار فقط","لا تحتاج لمرسل"],ans:0,exp:"البرقية موجزة جداً كالرسائل القصيرة."},
+                    {q:"توضع علامة الحذف (...) عند:",options:["الكلام المحذوف للاختصار","السؤال","التعجب","نهاية الفقرة"],ans:0,exp:"للدلالة على وجود كلام محذوف."},
+                    {q:"الفاصلة توضع بين أجزاء الشيء وأقسامه مثل:",options:["الكلمة اسم، وفعل، وحرف.","الكلمة اسم وفعل!","الكلمة اسم. وفعل","الكلمة: اسم"],ans:0,exp:"بين الأقسام المعطوفة."},
+                    {q:"القوسان الهلاليان ( ) يوضعان حول:",options:["الكلام المقتبس بالنص","الكلمات الأجنبية أو التفسيرية","التعجب","الدعاء"],ans:1,exp:"لتفسير كلمة أو حصر أرقام."},
+                    {q:"من شروط كتابة الإعلان الوظيفي:",options:["تحديد الزمان والمكان والجهة المعلنة","كتابة قصة طويلة","استخدام شعر","إخفاء التفاصيل"],ans:0,exp:"لابد من وضوح التفاصيل."},
+                    {q:"التقرير هو:",options:["قصة خيالية","وصف دقيق لحدث أو رحلة بمميزاتها وعيوبها","رسالة لصديق","لافتة"],ans:1,exp:"يعتمد على الموضوعية ورصد الحقائق."},
+                    {q:"لكتابة تقرير جيد يجب:",options:["تجاهل العيوب","استخدام خيال واسع","تحديد الزمان والمكان والإيجابيات والسلبيات","السب والشتم"],ans:2,exp:"تقرير موضوعي."},
+                    {q:"المسافة البادئة (مقدار كلمة) تترك:",options:["في بداية كل فقرة جديدة","في كل سطر","في النهاية","لا تترك أبدا"],ans:0,exp:"علامة بصرية لبداية الفقرة."},
+                    {q:"تكرار كلمة (لذا، وبالتالي، من هنا) في التعبير يفيد:",options:["التعليل","الربط بين الأسباب والنتائج","التعجب","الاستفهام"],ans:1,exp:"كلمات ربط منطقية."},
+                    {q:"(ألا ليت الشباب يعود يوماً). أسلوب:",options:["تمني","ترجي","نداء","استفهام"],ans:0,exp:"ليت للتمني المستحيل."},
+                    {q:"تجنب العامية في التعبير يعني:",options:["الكتابة بالفصحى السهلة","الكتابة بلغة معقدة غريبة","الكتابة باللغات الأجنبية","الشطب"],ans:0,exp:"اللغة العربية الفصحى المبسطة."},
+                    {q:"علامة الترقيم المناسبة: ما أروع النيل ( )",options:["؟",".","!",":"],ans:2,exp:"أسلوب تعجب."},
+                    {q:"علامة الترقيم المناسبة: كيف حالك ( )",options:["!","؟",".","،"],ans:1,exp:"أسلوب استفهام."},
+                    {q:"قال أبي ( ) حافظ على صلاتك.",options:[".","!","،",":"],ans:3,exp:"نقطتان بعد القول."},
+                    {q:"الكلمة الطيبة صدقة ( ) والابتسامة صدقة.",options:["؟","!","،","؛"],ans:2,exp:"بين الجمل المتصلة المعنى."},
+                    {q:"شواهد التعبير الموثوقة تكون من:",options:["القرآن، الحديث، الشعر الفصيح والحكم","أغاني شعبية","قصص خيالية غير معروفة","كلام الشارع"],ans:0,exp:"مصادر موثقة وقوية."},
+                    {q:"اللافتة توضع في:",options:["دائرة","إطار مستطيل جذاب","مثلث","بدون إطار"],ans:1,exp:"الشكل المتعارف عليه وظيفياً."},
+                    {q:"الخاتمة القوية للتعبير تتضمن غالباً:",options:["سؤالاً حائراً","شرحاً جديداً","تلخيصاً للرأي ونصيحة للمجتمع","هجوماً"],ans:2,exp:"تلخيص الفكرة وتقديم حل أو نصيحة."}
+                ]
+            }
+        };
+
+        // 4. App Core Engine with Professional Additions
+        const app = {
+            state: { xp: 0, level: 'مبتدئ', stars: 0, completed: [], theme: 'dark' },
+            levels: [ {x:0, l:'مبتدئ'}, {x:1000, l:'متوسط'}, {x:3000, l:'متقدم'}, {x:6000, l:'خبير اللغة 👑'} ],
+            currentQuiz: null, timerInterval: null, timeRemaining: 1800,
+            currentScore: 0, currentStreak: 0,
+            
+            init: () => {
+                const saved = localStorage.getItem('arabicEduV8');
+                if(saved) {
+                    app.state = JSON.parse(saved);
+                    if(app.state.theme === 'light') document.body.classList.add('light-mode');
+                }
+                app.updateUI(); app.navigate('home');
+                document.querySelectorAll('.nav-item').forEach(btn => btn.addEventListener('mouseenter', audioEngine.hover));
+            },
+
+            save: () => { localStorage.setItem('arabicEduV8', JSON.stringify(app.state)); },
+            
+            resetProgress: () => {
+                if(confirm('سيتم تصفير جميع إنجازاتك والبدء من جديد. هل أنت متأكد؟')) {
+                    localStorage.removeItem('arabicEduV8');
+                    app.state = { xp: 0, level: 'مبتدئ', stars: 0, completed: [], theme: 'dark' };
+                    document.body.classList.remove('light-mode');
+                    app.updateUI(); app.navigate('home');
+                }
+            },
+
+            toggleTheme: () => { 
+                document.body.classList.toggle('light-mode'); 
+                app.state.theme = document.body.classList.contains('light-mode') ? 'light' : 'dark';
+                app.save();
+            },
+
+            updateUI: () => {
+                let currentLvl = app.levels[0].l;
+                for(let v of app.levels) if(app.state.xp >= v.x) currentLvl = v.l;
+                app.state.level = currentLvl;
+                document.getElementById('ui-xp').innerText = app.state.xp;
+                document.getElementById('ui-level').innerText = app.state.level;
+                document.getElementById('ui-stars').innerText = app.state.stars;
+                document.getElementById('ui-progress').style.width = Math.min((app.state.xp / 10000) * 100, 100) + '%';
+                app.save();
+            },
+
+            startTimer: (seconds = 1800) => {
+                clearInterval(app.timerInterval); app.timeRemaining = seconds; 
+                const ui = document.getElementById('timer-ui'), text = document.getElementById('timer-text');
+                ui.classList.remove('hidden', 'pulse');
+                app.timerInterval = setInterval(() => {
+                    app.timeRemaining--;
+                    text.innerText = `${Math.floor(app.timeRemaining/60).toString().padStart(2,'0')}:${(app.timeRemaining%60).toString().padStart(2,'0')}`;
+                    if(app.timeRemaining <= 120) ui.classList.add('pulse');
+                    if(app.timeRemaining <= 0) { clearInterval(app.timerInterval); alert("انتهى الوقت!"); app.submitQuiz(true); }
+                }, 1000);
+            },
+            stopTimer: () => { clearInterval(app.timerInterval); document.getElementById('timer-ui').classList.add('hidden'); document.getElementById('floating-bar').classList.add('hidden'); },
+
+            navigate: (view) => {
+                app.stopTimer(); confetti.stop();
+                document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+                event?.currentTarget?.classList?.add('active');
+
+                const mc = document.getElementById('main-content');
+                if(view === 'home') {
+                    mc.innerHTML = `
+                        <div class="supervision">إشراف وقيادة</div>
+                        <div class="teacher-name-massive">أ. أشرف محمد رمضان فوده</div>
+                        <h1 class="title-3d">رحلة في أعماق اللغة العربية</h1>
+                        <p style="text-align:center; font-size: 2rem; margin-bottom: 70px; color: var(--gold); letter-spacing: 2px; font-weight: bold; text-shadow: 0 0 15px rgba(212,175,55,0.4);">النظام الذكي الشامل للتعلم التفاعلي والسبورات الذكية</p>
+                        <div style="display:flex; gap:40px; justify-content:center; flex-wrap:wrap;">
+                            <div class="glass" style="padding: 50px; text-align:center; width: 45%; min-width:380px; border-top: 6px solid var(--danger); transition: 0.4s;">
+                                <h2 style="font-size: 3rem; margin-bottom: 25px; color: var(--danger); text-shadow: 0 0 15px rgba(230,57,70,0.5);">تحدي الثانوية العامة (40 سؤال)</h2>
+                                <p style="font-size:1.6rem; opacity:0.9; margin-bottom: 40px; font-family: 'Amiri', serif;">خلاصة التركات الشاملة والأفكار المتقدمة التي تميز الأوائل في امتحانات الثانوية العامة.</p>
+                                <button class="btn" style="width: 100%; background: linear-gradient(135deg, var(--danger), #801414); color: white; border-color: #ff4d4d;" onmouseenter="audioEngine.hover()" onclick="app.loadLesson('sec3_nahw_tricks')">اقتحم التحدي الأكبر</button>
+                            </div>
+                            <div class="glass" style="padding: 50px; text-align:center; width: 45%; min-width:380px; border-top: 6px solid var(--gold); transition: 0.4s;">
+                                <h2 style="font-size: 3rem; margin-bottom: 25px; color: var(--gold);">المرحلة الثانوية والأولى</h2>
+                                <p style="font-size:1.6rem; opacity:0.9; margin-bottom: 40px; font-family: 'Amiri', serif;">تدريبات معقدة بالنظام الجديد مع تركات الامتحانات في النحو والبلاغة والأدب.</p>
+                                <button class="btn" style="width: 100%;" onmouseenter="audioEngine.hover()" onclick="app.loadLesson('sec1_nahw1')">بدء التحدي</button>
+                            </div>
+                        </div>
+                    `;
+                }
+            },
+
+            loadLesson: (id) => {
+                confetti.stop(); const lesson = db[id];
+                if(!lesson) return alert('خطأ في تحميل الدرس.');
+                app.currentQuiz = { id: id, data: lesson.quiz, answers: {}, score: 0 };
+                app.currentStreak = 0;
+                
+                document.getElementById('floating-bar').classList.remove('hidden');
+                document.getElementById('total-count').innerText = lesson.quiz.length;
+                document.getElementById('answered-count').innerText = '0';
+                document.getElementById('streak-display').classList.add('hidden');
+
+                let html = `
+                    <div class="supervision" style="color: var(--gold-light);">${lesson.grade} | أكاديمية الضاد</div>
+                    <div class="glass" style="padding: 60px; margin-bottom: 60px; border-top: 5px solid var(--gold);">
+                        <h1 class="title-3d" style="font-size: 4.5rem; text-align: center; margin-bottom: 40px;">${lesson.title}</h1>
+                        ${lesson.content}
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid var(--glass-border); padding-bottom: 20px; margin-bottom: 50px;">
+                        <h2 class="text-gold" style="font-size: 2.8rem; text-shadow: 0 0 15px rgba(212,175,55,0.6); font-weight: 900;">تحدي الأبطال (${lesson.quiz.length} سؤال)</h2>
+                        <span style="font-size: 1.6rem; background: linear-gradient(45deg, var(--danger), #ff4d4d); padding: 12px 30px; border-radius: 12px; color: white; box-shadow: 0 5px 20px rgba(230,57,70,0.5); font-weight: bold;">الوقت يداهمك ⏱️</span>
+                    </div>
+                    <div id="quiz-container">
+                `;
+
+                lesson.quiz.forEach((q, index) => {
+                    html += `
+                        <div class="glass question-card" id="q-card-${index}">
+                            <h3><span class="text-gold" style="font-size: 3rem; margin-left:15px; font-family: 'Cairo', sans-serif;">${index + 1}.</span> ${q.q}</h3>
+                            <div class="options-grid">
+                                ${q.options.map((opt, oIndex) => `
+                                    <button class="option-btn" onmouseenter="audioEngine.hover()" id="opt-${index}-${oIndex}" onclick="app.selectAnswer(${index}, ${oIndex})">${opt}</button>
+                                `).join('')}
+                            </div>
+                            <div class="explanation" id="exp-${index}">
+                                <strong class="text-gold" style="font-size: 1.8rem; font-family: 'Cairo', sans-serif;">التفسير الأكاديمي:</strong> <br> ${q.exp}
+                            </div>
+                        </div>
+                    `;
+                });
+
+                html += `<button id="submit-btn" class="btn" style="width:100%; margin-top:50px; font-size: 2.5rem; padding: 30px;" onmouseenter="audioEngine.hover()" onclick="app.submitQuiz()">اعتماد الإجابات وتقييم المستوى ✔️</button></div>`;
+                document.getElementById('main-content').innerHTML = html;
+                window.scrollTo(0, 0); app.startTimer(1800); audioEngine.init();
+            },
+
+            selectAnswer: (qIndex, oIndex) => {
+                app.currentQuiz.answers[qIndex] = oIndex;
+                const opts = document.querySelectorAll(`[id^="opt-${qIndex}-"]`);
+                opts.forEach(el => el.classList.remove('selected'));
+                document.getElementById(`opt-${qIndex}-${oIndex}`).classList.add('selected');
+                document.getElementById(`q-card-${qIndex}`).style.borderRightColor = 'var(--success)';
+                document.getElementById('answered-count').innerText = Object.keys(app.currentQuiz.answers).length;
+                audioEngine.hover(); 
+            },
+
+            submitQuiz: (isTimeOut = false) => {
+                const quiz = app.currentQuiz; let correctCount = 0; let answeredCount = Object.keys(quiz.answers).length;
+                if(!isTimeOut && answeredCount < quiz.data.length) {
+                    if(!confirm(`لم تجب إلا على ${answeredCount} من ${quiz.data.length}. متأكد من التسليم؟`)) return;
+                }
+
+                app.stopTimer(); document.getElementById('floating-bar').classList.add('hidden');
+                const btn = document.getElementById('submit-btn');
+                btn.disabled = true; btn.innerText = 'تم الاعتماد بنجاح .. جاري استخراج النتيجة'; btn.style.background = 'var(--success)'; btn.style.borderColor = '#FFF';
+
+                let streak = 0; let maxStreak = 0; let totalXP = 0;
+
+                quiz.data.forEach((q, i) => {
+                    const userAns = quiz.answers[i];
+                    document.querySelectorAll(`[id^="opt-${i}-"]`).forEach(el => { el.disabled = true; el.style.cursor = 'not-allowed'; });
+                    if(userAns === q.ans) {
+                        document.getElementById(`opt-${i}-${userAns}`).classList.replace('selected', 'correct'); 
+                        correctCount++; streak++;
+                        if(streak > maxStreak) maxStreak = streak;
+                        let multiplier = streak >= 5 ? 3 : (streak >= 3 ? 2 : 1);
+                        totalXP += (30 * multiplier);
+                    } else {
+                        streak = 0; 
+                        if(userAns !== undefined) document.getElementById(`opt-${i}-${userAns}`).classList.replace('selected', 'wrong');
+                        document.getElementById(`opt-${i}-${q.ans}`).classList.add('correct');
+                        document.getElementById(`q-card-${i}`).style.borderRightColor = 'var(--danger)';
+                    }
+                    document.getElementById(`exp-${i}`).style.display = 'block';
+                });
+
+                app.currentScore = (correctCount / quiz.data.length) * 100;
+                app.state.xp += totalXP; 
+                if(app.currentScore === 100) app.state.stars += 10; else if(app.currentScore >= 80) app.state.stars += 5; else if(app.currentScore >= 50) app.state.stars += 2;
+                if(!app.state.completed.includes(quiz.id)) app.state.completed.push(quiz.id);
+                app.updateUI();
+
+                setTimeout(() => {
+                    if(app.currentScore >= 85) { audioEngine.win(); app.showLoot(app.currentScore, correctCount, quiz.data.length, maxStreak, totalXP); } 
+                    else { audioEngine.wrong(); window.scrollTo(0, document.body.scrollHeight); alert(`حصلت على ${app.currentScore}%. اقرأ التفسيرات الأكاديمية بالأسفل وعوض في التحدي القادم.`); }
+                }, 1500);
+            },
+
+            showLoot: (score, correct, total, maxStreak, xpGained) => {
+                document.getElementById('loot-modal').classList.remove('hidden');
+                document.getElementById('gift-box').style.transform = 'scale(1)';
+                document.getElementById('loot-msg').style.opacity = 0;
+                document.getElementById('loot-close').classList.add('hidden');
+                document.getElementById('cert-btn').classList.add('hidden');
+                
+                let msg = score === 100 ? `علامة كاملة (${correct}/${total})!<br><span style='font-size:2.5rem;color:var(--gold-light)'>أنت أسطورة حقيقية في اللغة 👑</span>` : `أداء استثنائي!<br><span style='font-size:2.5rem;'>حققت ${correct} من ${total} 💪</span>`;
+                msg += `<br><span style='font-size:1.8rem;color:var(--success);'>🔥 أقصى سلسلة صحيحة: ${maxStreak} | ⚡ XP المكتسب: ${xpGained}</span>`;
+                
+                document.getElementById('loot-msg').innerHTML = msg;
+                if(score === 100) setTimeout(() => confetti.fire(), 600);
+            },
+
+            openLoot: () => {
+                audioEngine.correct(); document.getElementById('gift-box').innerText = '🏆';
+                document.getElementById('gift-box').style.animation = 'none';
+                document.getElementById('gift-box').style.transform = 'scale(1.5)';
+                document.getElementById('loot-msg').style.opacity = 1;
+                document.getElementById('loot-close').classList.remove('hidden');
+                
+                if(app.currentScore === 100) document.getElementById('cert-btn').classList.remove('hidden');
+
+                if(!document.getElementById('gift-box').dataset.opened) {
+                    app.state.xp += 500; app.updateUI(); document.getElementById('gift-box').dataset.opened = "true";
+                }
+            },
+
+            closeLoot: () => {
+                document.getElementById('loot-modal').classList.add('hidden');
+                document.getElementById('gift-box').innerText = '🎁'; document.getElementById('gift-box').dataset.opened = "";
+                confetti.stop(); window.scrollTo(0, 0);
+            },
+
+            printCertificate: () => {
+                const quizTitle = db[app.currentQuiz.id].title;
+                const printWindow = window.open('', '_blank');
+                printWindow.document.write(`
+                    <html dir="rtl">
+                    <head>
+                        <title>شهادة تميز أكاديمية الضاد</title>
+                        <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@900&display=swap" rel="stylesheet">
+                        <style>
+                            body { margin: 0; display: flex; justify-content: center; align-items: center; height: 100vh; background: #f0f0f0; -webkit-print-color-adjust: exact; }
+                            .cert { width: 1050px; height: 750px; background: #fff; border: 25px solid #D4AF37; outline: 15px solid #112240; outline-offset: -40px; position: relative; padding: 70px; text-align: center; box-sizing: border-box; box-shadow: 0 0 40px rgba(0,0,0,0.6); }
+                            .title { font-family: 'Cairo', sans-serif; font-size: 60px; color: #D4AF37; margin-bottom: 25px; text-shadow: 2px 2px 5px rgba(0,0,0,0.2); }
+                            .subtitle { font-family: 'Amiri', serif; font-size: 35px; color: #112240; margin-bottom: 50px; border-bottom: 2px dashed #D4AF37; padding-bottom: 20px; display: inline-block;}
+                            .name { font-family: 'Cairo', sans-serif; font-size: 45px; color: #E63946; margin-bottom: 40px; }
+                            .desc { font-family: 'Amiri', serif; font-size: 32px; color: #333; line-height: 1.8; }
+                            .highlight { color: #112240; font-weight: bold; text-decoration: underline; text-decoration-color: #D4AF37; }
+                            .footer { position: absolute; bottom: 80px; left: 80px; right: 80px; display: flex; justify-content: space-between; font-family: 'Cairo', sans-serif; font-size: 26px; color: #112240; font-weight: bold;}
+                            .watermark { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); opacity: 0.04; font-size: 300px; font-family: 'Cairo', sans-serif; z-index: 0; pointer-events: none;}
+                            .content { position: relative; z-index: 1; }
+                        </style>
+                    </head>
+                    <body>
+                        <div class="cert">
+                            <div class="watermark">الضاد</div>
+                            <div class="content">
+                                <div class="title">شَهَادَةُ تَفَوُّقٍ وَتَمَيُّز</div>
+                                <div class="subtitle">أكاديمية الضاد | إشراف أ. أشرف محمد رمضان فوده</div>
+                                <div class="desc">تتشرف إدارة الأكاديمية بمنح هذه الشهادة للطالب المبدع لاجتيازه<br>تحدي العباقرة في <span class="highlight">"${quizTitle}"</span><br>بنسبة 100% وتحقيقه العلامة الكاملة بفضل الله وتوفيقه.</div>
+                                <div class="footer">
+                                    <div>تاريخ الاجتياز: ${new Date().toLocaleDateString('ar-EG')}</div>
+                                    <div>توقيع الإشراف: ........................</div>
+                                </div>
+                            </div>
+                        </div>
+                        <script> window.onload = () => { setTimeout(() => { window.print(); }, 800); } <\/script>
+                    </body>
+                    </html>
+                `);
+                printWindow.document.close();
+            }
+        };
+
+        window.onload = app.init;
+    </script>
+</body>
+</html>
+
